@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="LLM evaluation is starting to resemble classical ensemble learning: juries vote, specialists divide the work, and critics can target the mistakes that remain."
+    >
+    <meta property="og:title" content="Bagging, Boosting, and the LLM Jury | Boje Deforce">
+    <meta
+      property="og:description"
+      content="A small realization about the old machine-learning ideas hiding inside modern LLM evaluation."
+    >
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="../assets/articles/llm-jury-hero.png">
+    <title>Bagging, Boosting, and the LLM Jury | Boje Deforce</title>
+    <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="../assets/favicon-bd-512.png" type="image/png" sizes="512x512">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../visual-refresh.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="../index.html#top">Boje Deforce</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav id="primary-navigation" aria-label="Primary navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#writing">Thoughts</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="page article-page">
+      <article class="article-shell">
+        <a class="back-link" href="../index.html#writing">Back to thoughts</a>
+        <header class="article-hero">
+          <p class="eyebrow">LLM evaluation / Ensemble learning</p>
+          <h1>Bagging, Boosting, and the LLM Jury</h1>
+          <p class="article-dek">
+            A small realization about the old machine-learning ideas hiding
+            inside modern LLM evaluation.
+          </p>
+          <div class="article-meta">Boje Deforce · September 2026 · 4 min read</div>
+          <img
+            src="../assets/articles/llm-jury-hero.png"
+            alt="A shadowed panel of eighteenth-century judges in powdered wigs deliberating around a candlelit wooden table."
+          >
+        </header>
+
+        <div class="article-content">
+          <p>
+            I was recently working with some bagging and boosting methods and
+            realized that current LLM evaluation has quite a lot in common with
+            them.
+          </p>
+
+          <p>
+            We increasingly use LLMs to evaluate the output of other LLMs. But a
+            single LLM judge can be biased or worse, confidently wrong (especially when using smaller models). One
+            obvious response is to ask several judges and combine their verdicts.
+            Another is to give smaller evaluators narrow specialties: one checks
+            factual accuracy, another instruction-following, another style, and
+            another safety.
+          </p>
+
+          <p>
+            Put like that, these new evaluation systems start to look remarkably
+            similar to classical ensemble learning.
+          </p>
+
+          <h2>A jury is an ensemble</h2>
+
+          <p>
+            In
+            <a href="https://doi.org/10.1007/BF00058655" rel="noreferrer">bagging</a>,
+            we train several versions of a predictor and aggregate their outputs.
+            The models will not make exactly the same "mistakes", so averaging or
+            voting can produce a more stable result than trusting any single one.
+          </p>
+
+          <p>
+            An LLM judging panel follows the same broad intuition. Several judges
+            evaluate the same response independently, after which their scores or
+            votes are combined.
+          </p>
+
+          <p>
+            This is better described as a <i>voting ensemble</i> than literal
+            bagging. Proper bagging involves bootstrap samples of training data;
+            an LLM jury does not train anything. Still, the family
+            resemblance is hard to miss: create variation, aggregate the results,
+            and reduce the influence of one unstable prediction.
+          </p>
+
+          <p>
+            The idea already has a wonderfully direct name. In
+            <a href="https://arxiv.org/abs/2404.18796" rel="noreferrer"><i>Replacing Judges with Juries</i></a>,
+            researchers proposed a Panel of LLM Evaluators, or PoLL. Their panel
+            of smaller, diverse models performed better than one large judge in
+            their experiments, while also reducing cost and some forms of model
+            bias.
+          </p>
+
+          <blockquote class="article-callout">
+            <p>A jury asks the same question several times and trusts the aggregate.</p>
+          </blockquote>
+
+          <h2>Small specialists are not automatically boosting though</h2>
+
+          <p>
+            My second instinct was to call a collection of tiny, specialized
+            evaluators a form of boosting. But is it really?
+          </p>
+
+          <p>
+            In
+            <a href="https://machine-learning.martinsewell.com/ensembles/boosting/FreundSchapire1996.pdf" rel="noreferrer">boosting</a>,
+            weak learners are added sequentially. Each new learner focuses on the
+            examples, or residual errors, that the existing ensemble still gets
+            wrong. The important property is that the next learner is chosen in
+            response to the mistakes that remain.
+          </p>
+
+          <p>
+            If one LLM always checks facts and another always checks tone, that is
+            closer to decomposed evaluation or a mixture of experts. Each critic
+            owns a part of the problem. A final evaluator can combine their
+            findings, much like a meta-model in stacking.
+          </p>
+
+          <p>
+            To make it boosting-like, the evals need to be adaptive. For example, a first
+            critic finds obvious problems. The response is revised. A second
+            critic is then asked to inspect what the first pass missed. Later
+            critics spend their effort on unresolved weaknesses rather than
+            repeating a complete review from scratch.
+          </p>
+
+          <blockquote class="article-callout">
+            <p>A boosting-style evaluator asks what the previous evaluators still failed to notice.</p>
+          </blockquote>
+
+          <h2>Old ideas at inference time</h2>
+
+          <p>
+            The analogy is not perfect. Classical bagging and boosting are
+            training algorithms, while most LLM evaluation panels are inference
+            workflows built from prompts and model calls. Debate is not necessarily
+            boosting. A panel is not necessarily bagging.
+          </p>
+
+          <p>
+            But I find the lens useful. It gives us a vocabulary for asking better
+            design questions.
+          </p>
+
+          <ul>
+            <li>Are the judges diverse enough to make different mistakes?</li>
+            <li>Are their judgments independent, or do they simply reproduce the same bias?</li>
+            <li>Should every evaluator inspect everything, or should some specialize?</li>
+            <li>Does a later critic target the "residual errors" from earlier rounds?</li>
+            <li>Are we voting, routing, stacking, or actually boosting?</li>
+          </ul>
+
+          <p>
+            Much of the current conversation treats multi-LLM evaluation as a new
+            organizational problem: should the models vote, debate, critique, or
+            defer to a final judge? Another way to see it is that we are rebuilding
+            familiar ensemble methods at inference time, only now the base learners
+            speak in paragraphs.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <p>2026 / Boje Deforce</p>
+      <p><a href="../index.html#writing">Thoughts</a></p>
+    </footer>
+    <script src="../assets/site.js" defer></script>
+  </body>
+</html>
