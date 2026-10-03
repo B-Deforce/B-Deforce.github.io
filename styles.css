@@ -836,6 +836,7 @@ h3 {
 .article-hero img {
   display: block;
   width: 100%;
+  height: auto;
   margin: 0 0 42px;
   border: 1px solid var(--line);
   border-radius: 10px;

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A small experiment with Jev and Clef, and a closer look at what it means for a model's probabilities to be calibrated.">
+    <meta property="og:title" content="To Jev, to Clef, or… to calibrate? | Boje Deforce">
+    <meta property="og:description" content="A small experiment with Jev and Clef, and a closer look at what calibrated probabilities actually promise.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://bojedeforce.com/articles/to-jev-to-clef-or-to-calibrate.html">
+    <meta property="og:image" content="https://bojedeforce.com/assets/articles/jev-clef-distribution-hero.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A conceptual bell curve split between Jev and Clef, with the TypeSafe and Cloudflare logos and the question: To calibrate?">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bojedeforce.com/assets/articles/jev-clef-distribution-hero.png">
+    <title>To Jev, to Clef, or… to calibrate? | Boje Deforce</title>
+    <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="../assets/favicon-bd-512.png" type="image/png" sizes="512x512">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../styles.css?v=20261002">
+    <link rel="stylesheet" href="../visual-refresh.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="../index.html#top">Boje Deforce</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav id="primary-navigation" aria-label="Primary navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#writing">Thoughts</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="page article-page">
+      <article class="article-shell">
+        <a class="back-link" href="../index.html#writing">Back to thoughts</a>
+        <header class="article-hero">
+          <p class="eyebrow">AI / Calibration / Experiment</p>
+          <h1>To Jev, to Clef, or… to calibrate?</h1>
+          <p class="article-dek">Two decision models, one simple question: can we trust the probabilities?</p>
+          <div class="article-meta">Boje Deforce · October 2026</div>
+          <img src="../assets/articles/jev-clef-distribution-hero.png" alt="A conceptual bell curve split between Jev and Clef, with the TypeSafe and Cloudflare logos. This is an illustration, not experiment data." width="1200" height="630">
+        </header>
+
+        <div class="article-content">
+          <p>I have been growing more interested in model calibration in recent times. For example, if a model says there is an 80% chance that a message is spam, I want to know what that number buys me. Could I use such model output to decide when software should act, when it should ask a person, and when it should leave the message alone?</p>
+
+          <p>
+            <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" rel="noreferrer">TypeSafe's Jev</a>
+            was released only about two weeks ago and had a remarkably fast rise:
+            <a href="https://vercel.com/blog/ai-gateway-jev-model-launch" rel="noreferrer">Vercel called it the fastest-adopted model in AI Gateway history</a>.
+            Jev is built to give software typed decisions together with probabilities, rather than generate free-form text.
+
+            Just two weeks later, OpenAI announced its
+            <a href="https://community.openai.com/t/devday-2026-announcements-and-developer-resources/1402006" rel="noreferrer">Decisions API</a>
+            in limited preview, which I unfortunately don't have access to yet 😢.
+            Then came
+            <a href="https://blog.cloudflare.com/clef-decision-models/" rel="noreferrer">Cloudflare's Clef</a> on Oct 1st,
+            an open-source decision model with a very similar question-and-answer interface.
+          </p>
+
+          <p>That made for an irresistible little experiment: give Jev and Clef the same labeled text, ask them the same question, and see what their probabilities actually mean in practice.</p>
+
+          <h2>First, what does “model calibration” mean?</h2>
+
+          <p>Imagine sorting 100 messages into a pile because a model assigned each roughly 80% probability of spam. If about 80 of those messages really are spam, that pile is well calibrated. If only 40 are, the model is overestimating the chance of spam. If 95 are, it is underestimating it.</p>
+
+          <figure class="article-figure">
+            <img src="../assets/articles/calibration-intuition.svg" alt="Three groups of 100 items each predicted at 80 percent. Eighty positive outcomes illustrate calibration; 40 illustrate overconfidence; 95 illustrate underconfidence." width="920" height="364" loading="lazy">
+            <figcaption>The 80% claim is about a group of predictions. This illustration is separate from the experiment below.</figcaption>
+          </figure>
+
+          <blockquote class="article-callout"><p>A probability expresses uncertainty about an individual outcome. Calibration asks whether, across many cases assigned similar probabilities, those probabilities line up with observed frequencies.</p></blockquote>
+
+          <p>Accuracy asks whether the model picked the right side of a threshold. Calibration asks whether the numbers attached to its picks match what happens. A model can classify nearly everything correctly and still give probabilities that are too timid or too bold. That matters when different actions carry different costs: perhaps a 95% spam estimate is enough to hide a message, but a 60% estimate should send it to review.</p>
+
+          <h2>What does Jev claim?</h2>
+
+          <p>A central part of TypeSafe's pitch is that Jev returns calibrated probabilities. They use “calibrated” in the familiar statistical sense. Its <a href="https://docs.typesafe.ai/introduction/machine-learning-primer" rel="noreferrer">AI primer</a> says that outcomes assigned probability 0.8 should occur about 80% of the time across many predictions. The launch post calls the outputs “epistemically honest probabilities” for the narrow, fast judgments it calls <i>System One</i> tasks. I believe that a short sentiment or spam judgment is a reasonable test of that idea.</p>
+
+          <p>TypeSafe's <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" rel="noreferrer">workflow evaluations</a> compare Jev with reference probabilities from other powerful models. That is useful for evaluating agreement on complex workflows, but it does not directly establish that Jev's 0.8 predictions occur 80% of the time against observed labels.</p>
+
+          <p>TypeSafe also exposes a separate <a href="https://docs.typesafe.ai/confidence" rel="noreferrer"><code>confidence</code> statistic</a> for <code>Choice</code> and <code>Score</code> questions. It is derived from the shape of the returned probability distribution and should not be read as “the probability that the answer is correct.” My experiment uses <code>Noul</code> yes/no questions, which have no separate <code>confidence</code> field, so the quantity of interest is simply the model’s returned probability of “yes”: positive sentiment or spam.</p>
+
+          <p>Cloudflare makes a somewhat softer calibration claim for Clef: it says its <a href="https://blog.cloudflare.com/clef-decision-models/" rel="noreferrer">post-training paired a Brier loss with cross-entropy to refine probability calibration and used RLCD as a secondary optimization target</a>.</p>
+
+          <h2>The experiment</h2>
+
+          <p>I used two classic datasets from the UCI Machine Learning Repository: <a href="https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences" rel="noreferrer">sentences labeled positive or negative</a>, drawn from Amazon, IMDb, and Yelp reviews, and <a href="https://archive.ics.uci.edu/dataset/228/sms+spam+collection" rel="noreferrer">SMS messages labeled spam or legitimate</a>. The sentiment dataset was deliberately assembled to contain clear positive or negative examples, so I expect it to be an easier test. The SMS dataset has a more realistic class imbalance.</p>
+
+          <p>After deduplication, I drew fixed-seed samples of 500 examples per task. Phone-like and email-like strings in the SMS text were replaced before sending messages to either API. Jev and Clef received the same text and the same yes/no question. For sentiment, it was: “Does this text express positive rather than negative sentiment?” For SMS: “Is this text message spam rather than a legitimate personal message?” I recorded each model's probability of “yes” and compared it with the supplied label.</p>
+
+          <p>I used 0.5 as the classification threshold. I treated <a href="https://www.jmlr.org/papers/v23/22-0658.html" rel="noreferrer">ECCE-R</a>, the range of a cumulative curve of observed outcomes minus predicted probabilities, as the main calibration diagnostic. Equal probability scores were grouped before evaluating that curve. I also looked at accuracy and the <i>Brier score</i>, the average squared error of the probabilities. Lower is better for ECCE-R and Brier. Brier mixes calibration with the ability to distinguish classes; ECCE-R focuses on calibration without choosing probability bins. I also checked ten-bin reliability tables, including each bin's sample size.</p>
+
+          <p>To see how stable the differences were on these rows, I resampled the <i>same matched rows</i> 2,000 times and recalculated each Jev-minus-Clef gap. Separately, I simulated 1,000 sets of outcomes as though each model's reported probabilities were perfectly calibrated. That second check asks whether the observed ECCE-R is unusually large relative to the sampling variation we would expect if those probabilities were correct; it does not directly compare the two models. I return to the assumptions behind both checks below.</p>
+
+          <p>The <a href="https://github.com/B-Deforce/jev-clef-calibration" rel="noreferrer">code and prompts are on GitHub</a> if you want to download the public datasets and run the experiment with your own API access.</p>
+
+          <h2>The first 100 were almost too easy</h2>
+
+          <p>Both models classified all 100 items in the initial sentiment pilot correctly. That sounds impressive, but it provides little room to study uncertainty. When nearly every answer is obvious, a comparison of calibration can become a comparison of which model is willing to say 0.99 instead of 0.95.</p>
+
+          <div class="experiment-scoreboard" aria-label="Summary of the matched 500-row experiment">
+            <section class="experiment-scorecard" aria-labelledby="sentiment-card-title">
+              <div class="experiment-scorecard-heading"><span class="scorecard-index">01 / 02</span><h3 id="sentiment-card-title">Sentiment</h3><span>500 sentences</span></div>
+              <div class="scorecard-column-head"><span>Measure</span><span class="model-jev">Jev</span><span class="model-clef">Clef</span></div>
+              <div class="scorecard-row"><span>Accuracy ↑</span><strong>98.6%</strong><strong>99.2%</strong></div>
+              <div class="scorecard-row"><span>Positive precision ↑</span><strong>98.8%</strong><strong>99.2%</strong></div>
+              <div class="scorecard-row"><span>Positive recall ↑</span><strong>98.5%</strong><strong>99.2%</strong></div>
+              <div class="scorecard-row"><span>ECCE-R ↓</span><strong>0.0351</strong><strong>0.0122</strong></div>
+              <div class="scorecard-row"><span>Brier ↓</span><strong>0.0158</strong><strong>0.0077</strong></div>
+              <p>Clef leads on this unusually easy sample.</p>
+            </section>
+            <section class="experiment-scorecard" aria-labelledby="sms-card-title">
+              <div class="experiment-scorecard-heading"><span class="scorecard-index">02 / 02</span><h3 id="sms-card-title">Redacted SMS</h3><span>500 messages</span></div>
+              <div class="scorecard-column-head"><span>Measure</span><span class="model-jev">Jev</span><span class="model-clef">Clef</span></div>
+              <div class="scorecard-row"><span>Accuracy ↑</span><strong>93.6%</strong><strong>85.6%</strong></div>
+              <div class="scorecard-row"><span>Spam precision ↑</span><strong>68.5%</strong><strong>47.7%</strong></div>
+              <div class="scorecard-row"><span>Spam recall ↑</span><strong>95.5%</strong><strong>93.9%</strong></div>
+              <div class="scorecard-row"><span>ECCE-R ↓</span><strong>0.1589</strong><strong>0.1329</strong></div>
+              <div class="scorecard-row"><span>Brier ↓</span><strong>0.0634</strong><strong>0.0991</strong></div>
+              <p>Always predicting “legitimate” would score 86.8% accuracy.</p>
+            </section>
+          </div>
+
+          <h2>Five hundred sentiment sentences</h2>
+
+          <p>On the larger matched sentiment sample, Jev classified 98.6% correctly and Clef 99.2%. For the positive class, precision was 98.8% versus 99.2%, and recall was 98.5% versus 99.2%. Their Brier scores were 0.0158 and 0.0077 respectively. Jev's ECCE-R was 0.0351 and Clef's 0.0122. The resampled differences appear together below.</p>
+
+          <p>The interesting detail is the direction. Jev was often <i>underconfident</i> about the positive label on this sample: its probabilities tended to be lower than the observed positive rate among comparable predictions. That is a calibration gap, even though its classification accuracy was excellent. Clef's probabilities were closer to the observed frequencies here.</p>
+
+          <p>The sentiment set's handpicked, clearly positive or negative sentences make this an unusually easy classification task. Both models exceeded 98% accuracy, so let's look at a slightly harder task.</p>
+
+          <h2>A second task changes the picture</h2>
+
+          <p>Spam is a better stress test because most messages are legitimate, and a false alarm may be costly. In the 500 redacted SMS messages, 13.2% carried the spam label. Yet the average predicted spam probability was 28.9% for Jev and 26.4% for Clef. Both overpredicted spam overall on this sample.</p>
+
+          <p>Jev classified 93.6% of messages correctly, compared with Clef's 85.6%, and had the better Brier score: 0.0634 versus 0.0991. ECCE-R went the other way: 0.1589 for Jev versus 0.1329 for Clef. Both sets of spam probabilities look poorly calibrated on this sample, but the models differ in how their classification and calibration errors trade off.</p>
+
+          <p>The class imbalance also makes accuracy easy to misread: predicting “legitimate” for every message would already get 86.8% right. At a 0.5 threshold, Jev caught 63 of 66 spam messages and Clef caught 62, but with quite different numbers of false positives. That threshold is not meant to be optimal, and optimizing it is not the point of this experiment. The main question here is calibration: whether a reported probability of, say, 70% behaves like 70% in practice. Thresholded precision, recall, and accuracy are included mainly as context for how the scores translate into one particular operating point.</p>
+
+          <p>One slice makes Jev's gap tangible. Among 134 messages it assigned spam probabilities between 0.1 and 0.2, the average prediction was about 0.133; only one message was labeled spam. Some examples labeled legitimate nevertheless read like promotions or chain messages, and replacing numbers and addresses may have removed context. That deserves a closer label review. It does not, on its own, explain the entire gap.</p>
+
+          <figure class="article-figure">
+            <img src="../assets/articles/jev-clef-reliability.svg" alt="Two reliability plots compare Jev and Clef bin averages with a diagonal line for perfect calibration. Sentiment predictions cluster near zero and one; on SMS, many observed spam rates fall below the predicted probability." width="920" height="548" loading="lazy">
+            <figcaption>Each dot is one probability bin, with its size showing how many examples it contains. Small middle bins are noisy; the gray diagonal is the ideal.</figcaption>
+          </figure>
+
+          <figure class="article-figure">
+            <img src="../assets/articles/jev-clef-cumulative.svg" alt="Cumulative observed minus predicted probability for Jev and Clef. Sentiment curves stay relatively close to zero, while both SMS curves fall well below zero, showing overprediction of spam." width="920" height="498" loading="lazy">
+            <figcaption>The cumulative view avoids choosing bins. Below zero means the model has predicted more positive outcomes than were observed. The two panels use different vertical scales.</figcaption>
+          </figure>
+
+          <p>The ordering from sentiment does not carry over neatly. Better accuracy, better overall probability error, and better calibration can point in different directions. So can two tasks: “calibrated” is not a universal property that automatically transfers from one dataset to another.</p>
+
+          <h2>How uncertain are the differences?</h2>
+
+          <p>The table shows Jev minus Clef for the two measures most relevant to the probability question. Positive values favor Clef because lower error is better; negative values favor Jev. Each range covers the central 95% of 2,000 paired bootstrap resamples of the 500 matched rows.</p>
+
+          <div class="bootstrap-table-wrap">
+            <table class="bootstrap-table">
+              <caption>Exploratory paired bootstrap ranges for Jev minus Clef</caption>
+              <thead><tr><th scope="col">Task</th><th scope="col">Measure</th><th scope="col">Observed gap</th><th scope="col">Central 95% resampling range</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Sentiment</th><td>ECCE-R</td><td>+0.0228</td><td>+0.0165 to +0.0300</td></tr>
+                <tr><th scope="row">Sentiment</th><td>Brier</td><td>+0.00815</td><td>+0.00502 to +0.01170</td></tr>
+                <tr><th scope="row">Redacted SMS</th><td>ECCE-R</td><td>+0.0260</td><td>+0.0098 to +0.0421</td></tr>
+                <tr><th scope="row">Redacted SMS</th><td>Brier</td><td>−0.03570</td><td>−0.05063 to −0.02161</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Treat these bootstrap ranges as a sense of stability rather than formal guarantees, since they do not capture uncertainty from choices like the input prompt, label noise introduced by redaction, or whether these widely used benchmark examples may have appeared in model pretraining.</p>
+
+          <p>Lastly, the calibrated-probability simulation serves as a model check. If each model's reported probabilities were perfectly calibrated, none of 1,000 simulations produced an ECCE-R as large as Jev's sentiment result or either model's SMS result; about 15% matched or exceeded Clef's sentiment result. Note that these checks are exploratory rather than confirmatory.</p>
+
+          <h2>How much can this tell us?</h2>
+
+          <p>These are small samples from old, public benchmarks for a little curiosity I wanted to satisfy. The sentiment set intentionally favors obvious cases, and either dataset may overlap material the models saw during pre-training. The supplied labels can also be imperfect, and redaction changes some SMS messages. Hence, these insights are not indicative of how these models would act in real production workflows. It also does not establish how either model behaves after a shift in language, prevalence, or user population.</p>
+
+          <p>Even good overall calibration can conceal trouble inside a subgroup. A model could look fine in aggregate while being overconfident on one kind of message and underconfident on another. See also <a href="https://arxiv.org/abs/2509.19884" rel="noreferrer">MCGrad's work on multicalibration</a>: checking and improving calibration across many slices of the data. Perhaps for a next blogpost.</p>
+
+          <h2>What I take away</h2>
+
+          <p>The appeal of decision models is real: fast, inexpensive answers to narrowly defined questions could be useful wherever the same judgment has to be made at scale. I like the idea of models that return usable probabilities instead of just scores. Jev and Clef make that idea very easy to test. But an API returning a number between zero and one does not automatically make that number dependable as a probability. Having labeled examples from the decision I actually care about, and checking those probabilities before setting an automated threshold, still seems useful for many use cases.</p>
+
+          <p>And if the raw scores are off, the story does not end there. Nothing stops us from fitting a calibrator on top of them, like <a href="https://mcgrad.dev/docs/quickstart/" rel="noreferrer">MCGrad</a> when we have useful features and enough data to examine subgroups.</p>
+
+          <p>The habit of asking what a probability means is worth keeping.</p>
+
+          <p><strong>A quick note:</strong> <i>The idea, questions, experimental design, and structure came from my own brain. AI was used as an assistant to rapidly run the experiments and help draft the post, something I’m actually excited to share. We can now go from “Wait, is that actually true?” to testing it surprisingly fast. What a time to be a curious scientist.</i></p>
+
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <p>2026 / Boje Deforce</p>
+      <p><a href="../index.html#writing">Thoughts</a></p>
+    </footer>
+    <script src="../assets/site.js" defer></script>
+  </body>
+</html>

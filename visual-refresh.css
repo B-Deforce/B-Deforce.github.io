@@ -378,3 +378,241 @@ h1 {
     transform: none;
   }
 }
+
+/* Calibration article: figures and experiment readouts. */
+.article-content .article-figure,
+.article-content .experiment-scoreboard,
+.article-content .bootstrap-table-wrap,
+.article-content .calibration-workflow {
+  width: min(900px, calc(100vw - 32px));
+  max-width: none;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.article-content .article-figure {
+  margin-top: 34px;
+  margin-bottom: 42px;
+}
+
+.article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fffefb;
+  box-shadow: 0 18px 45px rgba(35, 33, 30, 0.08);
+}
+
+.article-figure figcaption {
+  max-width: 720px;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.article-content .experiment-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 40px;
+}
+
+.experiment-scorecard {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 254, 251, 0.88);
+  padding: 22px;
+  box-shadow: 0 15px 35px rgba(35, 33, 30, 0.06);
+}
+
+.experiment-scorecard-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.experiment-scorecard-heading h3 {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.experiment-scorecard-heading > span:last-child {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.experiment-scorecard .scorecard-index {
+  color: var(--accent-dark);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.scorecard-column-head,
+.scorecard-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 72px;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  font-size: 0.78rem;
+}
+
+.scorecard-column-head {
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.scorecard-column-head span:not(:first-child),
+.scorecard-row strong {
+  text-align: right;
+}
+
+.scorecard-column-head .model-jev {
+  color: #b87542;
+}
+
+.scorecard-column-head .model-clef {
+  color: #4f6d8a;
+}
+
+.scorecard-row {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.scorecard-row strong {
+  color: var(--ink);
+  font-size: 0.84rem;
+}
+
+.article-content .experiment-scorecard p {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.article-content .bootstrap-table-wrap {
+  margin-top: 26px;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 254, 251, 0.9);
+  box-shadow: 0 15px 35px rgba(35, 33, 30, 0.06);
+}
+
+.bootstrap-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bootstrap-table caption {
+  padding: 18px 20px 10px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.bootstrap-table th,
+.bootstrap-table td {
+  border-top: 1px solid var(--line-soft);
+  padding: 12px 20px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.bootstrap-table thead th {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.bootstrap-table tbody th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bootstrap-table tbody tr:nth-child(2n) {
+  background: rgba(236, 232, 225, 0.35);
+}
+
+.article-content .calibration-workflow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 30px;
+  margin-bottom: 38px;
+}
+
+.calibration-workflow > div {
+  display: flex;
+  min-height: 132px;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  background: rgba(255, 254, 251, 0.88);
+  padding: 16px;
+}
+
+.calibration-workflow span {
+  color: var(--accent-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.calibration-workflow strong {
+  font-size: 1.05rem;
+}
+
+.calibration-workflow small {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 680px) {
+  .article-content .article-figure {
+    overflow-x: auto;
+  }
+
+  .article-figure img {
+    min-width: 780px;
+  }
+
+  .article-content .experiment-scoreboard {
+    grid-template-columns: 1fr;
+  }
+
+  .article-content .calibration-workflow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .experiment-scorecard {
+    padding: 16px;
+  }
+
+  .scorecard-column-head,
+  .scorecard-row {
+    grid-template-columns: minmax(0, 1fr) 64px 64px;
+    gap: 6px;
+  }
+}
