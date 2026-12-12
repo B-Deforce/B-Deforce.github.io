@@ -1,0 +1,213 @@
+#atlas {
+  max-width: 100%;
+  & > p,
+  section > p,
+  blockquote,
+  footer {
+    max-width: 720px;
+  }
+  section {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  small,
+  b {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--accent-dark);
+  }
+  .diagram {
+    background: var(--bg);
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin: 26px 0;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+  }
+  .toolbar b {
+    margin-right: auto;
+  }
+  #hint,
+  button,
+  select,
+  input {
+    font-size: 13px;
+  }
+  svg path {
+    cursor: pointer;
+  }
+  svg text {
+    pointer-events: none;
+  }
+  svg path:focus {
+    opacity: 1;
+  }
+  #flow,
+  #records,
+  #status {
+    scroll-margin-top: 100px;
+  }
+  #flow {
+    padding-top: 6px;
+  }
+  #mix button {
+    min-width: 0;
+  }
+  #bars button {
+    min-width: 0;
+  }
+  footer p {
+    font-size: 13px;
+  }
+  button,
+  select,
+  input {
+    font: inherit;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px;
+    background: transparent;
+    cursor: pointer;
+    max-width: 100%;
+  }
+  button:hover,
+  button.on {
+    background: var(--accent-soft);
+  }
+  nav {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  a {
+    color: var(--accent-dark);
+  }
+  #bars {
+    display: flex;
+    height: 260px;
+    gap: 1%;
+    margin-top: 32px;
+    background: repeating-linear-gradient(
+      to top,
+      transparent 0 64px,
+      #d7dfda 64px 65px
+    );
+  }
+  #bars button {
+    padding: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    border: none;
+    font-size: clamp(10px, 2vw, 14px);
+  }
+  i {
+    display: block;
+    background: var(--violet);
+    width: 72%;
+    min-height: 0;
+  }
+  i.orange {
+    background: var(--accent);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .row {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 48% auto 38px;
+    text-align: left;
+    align-items: center;
+    font-size: 14px;
+    border: none;
+    padding: 6px;
+  }
+  .row i {
+    height: 11px;
+  }
+  .row span:last-child {
+    text-align: right;
+    font-weight: bold;
+  }
+  #flow {
+    overflow: auto;
+  }
+  svg {
+    min-width: 650px;
+    width: 100%;
+  }
+  svg text {
+    font: 15px monospace;
+    fill: #142e37;
+  }
+  svg path:hover {
+    opacity: 1;
+  }
+  article {
+    padding: 15px 0;
+    border-bottom: 1px solid #d3d8d4;
+  }
+  article a {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  footer {
+    padding: 30px 0;
+    font-size: 14px;
+  }
+  #status {
+    font-weight: 700;
+  }
+  @media (max-width: 650px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+    header > div {
+      padding-block: 32px;
+    }
+    #bars {
+      height: 200px;
+    }
+    nav {
+      font-size: 14px;
+    }
+  }
+}
+.article-hero h1 {
+  text-wrap: balance;
+}
+#atlas button[hidden] {
+  display: none;
+}
+#atlas #flow {
+  overflow-x: auto;
+}
+@media (max-width: 720px) {
+  #atlas .diagram:before {
+    content: "Scroll sideways to follow the bands →";
+    font-size: 12px;
+    display: block;
+    margin-bottom: 12px;
+  }
+  #atlas #bars button {
+    font-size: 9px;
+  }
+  #atlas #flow svg {
+    min-width: 800px;
+  }
+}

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore 572 reported AI incidents, from fraud to agent failures, and see what reporting bias can hide."
+    />
+    <meta
+      property="og:title"
+      content="How AI Fails in the Real World | Boje Deforce"
+    />
+    <meta
+      property="og:description"
+      content="Explore 572 reported AI incidents, from fraud to agent failures, and see what reporting bias can hide."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="../assets/articles/ai-incidents.png" />
+    <title>How AI Fails in the Real World | Boje Deforce</title>
+    <link
+      rel="icon"
+      href="../assets/favicon-32.png"
+      type="image/png"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      href="../assets/favicon-bd-512.png"
+      type="image/png"
+      sizes="512x512"
+    />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../visual-refresh.css" />
+    <link rel="stylesheet" href="../assets/articles/incidents.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="../index.html#top">Boje Deforce</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav id="primary-navigation" aria-label="Primary navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#writing">Thoughts</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="page article-page">
+      <article class="article-shell">
+        <a class="back-link" href="../index.html#writing">Back to thoughts</a>
+        <header class="article-hero">
+          <p class="eyebrow">Fraud / AI safety</p>
+          <h1>How AI Fails in the Real World</h1>
+          <p class="article-dek">
+            I went looking for fraud in 572 reported AI incidents. I came away
+            wondering what happens when the person giving the instructions has
+            perfectly good intentions.
+          </p>
+          <div class="article-meta">
+            Boje Deforce · December 2026 · 4 min read
+          </div>
+        </header>
+        <div class="article-content" id="atlas">
+          <p>
+            One of my favorite machine learning repositories on GitHub used to
+            be a collection of projects that had gone wrong. Aptly named
+            <a href="https://github.com/kennethleungty/Failed-ML"
+              >Failed Machine Learning</a
+            >. FML, for short.
+          </p>
+          <p>
+            Working in fraud detection, I spend a fair amount of time thinking
+            about what someone might do with a system if they wanted to abuse
+            it. Give that system the ability to act on your behalf, though, and
+            a second question comes up.
+          </p>
+          <blockquote>
+            What could go wrong if everyone involved was trying to do the right
+            thing?
+          </blockquote>
+          <p>
+            I pulled a year of records from the
+            <a href="https://incidentdatabase.ai/">AI Incident Database</a>
+            (AIID). Take a case where someone uses a synthetic identity to
+            commit fraud. Now compare it with a coding agent that
+            <a href="https://incidentdatabase.ai/cite/1469/"
+              >reportedly deleted a production database</a
+            >. In the first case, I’d want to know how the identity check
+            failed. In the second, I’d start by asking why the agent had
+            permission to do that in the first place.
+          </p>
+          <h2>Who did what?</h2>
+          <p>
+            AIID uses MIT’s risk taxonomy to label the entity associated with a
+            risk, whether the action was intentional, and the type of risk. Each
+            band below counts incidents shared by two adjacent labels. An
+            intentional action can still have unintended consequences.
+          </p>
+          <div class="wide diagram">
+            <div class="toolbar">
+              <b id="total"></b
+              ><button id="compare">AI agent titles only</button
+              ><button id="clear">Reset</button>
+            </div>
+            <div id="flow"></div>
+            <div id="hint" aria-live="polite">
+              Select a band to read the matching cases.
+            </div>
+          </div>
+          <p>
+            Of the 572 incidents, 178 fell into one subcategory alone,
+            <strong>fraud, scams and targeted manipulation</strong>. That’s
+            about one in three. What surprised me was how different the picture
+            looked once I narrowed the search to AI agents.
+          </p>
+          <section>
+            <small>01 &nbsp; / &nbsp; Reporting trends</small>
+            <h2>When did incidents first surface in AIID?</h2>
+            <p>
+              Thirty-seven of the 49 agent titles appeared from September
+              through November. Submissions rose from 222 to 350 between the two
+              halves. The count of titles referring to AI agents grew faster,
+              from 7 to 42. Switch to share to account for the changing number
+              of submissions.
+            </p>
+            <nav id="modes">
+              <button class="on">All incidents</button><button>AI agents</button
+              ><button>Agent share</button>
+            </nav>
+            <div id="bars"></div>
+            <p id="note"></p>
+            <p>
+              December 2025 through November 2026. Each bar uses the earliest
+              submission date among reports linked to an incident. Select a
+              month to filter the diagram and cases. The monthly overview stays
+              fixed.
+            </p>
+          </section>
+          <section>
+            <small>02 &nbsp; / &nbsp; Explore the records</small>
+            <h2>What kinds of risk appear?</h2>
+            <p id="lead"></p>
+            <p>
+              Fraud, scams and targeted manipulation alone accounted for 178
+              cases (31%). Among the 49 agent titles, the leading category
+              shifted to system safety, failures and limitations, with 25 cases.
+              Try the AI agent filter below to compare.
+            </p>
+            <div
+              id="legend"
+              style="
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                font-size: 13px;
+                margin: 20px 0;
+              "
+            ></div>
+            <div id="mix"></div>
+            <p>
+              Each row totals 100% of that month’s incidents. Select a segment
+              to inspect the cases behind it. The overview stays fixed as you
+              filter.
+            </p>
+            <nav>
+              <select id="month" aria-label="Month"></select
+              ><select id="scope" aria-label="Agent filter">
+                <option>All titles</option>
+                <option>AI agent titles only</option></select
+              ><button id="reset">Clear filters</button
+              ><a href="#records">Jump to cases ↓</a>
+            </nav>
+            <div id="status" aria-live="polite"></div>
+            <div class="pair">
+              <div>
+                <h3>Primary MIT risk domain</h3>
+                <div id="domains"></div>
+              </div>
+              <div>
+                <h3>Selected alleged developers</h3>
+                <div id="devs"></div>
+              </div>
+            </div>
+            <p>
+              Choose a row to filter the <a href="#flow">Sankey diagram</a> and
+              cases. Domain and developer counts use the month and agent
+              filters. A case can name several developers or none of those
+              shown. Counts say little about comparative safety without usage
+              data.
+            </p>
+          </section>
+          <section id="records">
+            <small>03 &nbsp; / &nbsp; Case index</small>
+            <h2>Read the underlying reports</h2>
+            <input
+              type="search"
+              id="search"
+              placeholder="Search titles or incident IDs"
+              aria-label="Search case index"
+            />
+            <button hidden id="unselect">Clear band</button>
+            <span id="count"></span>
+            <div id="list"></div>
+            <button id="more">Show 10 more</button>
+          </section>
+          <h2>Are agents getting worse?</h2>
+          <p>
+            Imagine an agent that makes a consequential mistake once every
+            10,000 tasks. At a million tasks, that’s 100 expected mistakes.
+            Double usage and halve the failure rate. You still get 100. If the
+            share of mistakes that make it into the database rises from 10% to
+            20%, the reported count doubles even though the agent has become
+            twice as reliable.
+          </p>
+          <blockquote>
+            Expected reports ≈ usage × failure probability × probability a
+            failure gets recorded
+          </blockquote>
+          <p>
+            That’s a simplified model. Several tasks can lead to one incident.
+            Selection bias matters, too. An agent deleting a database makes for
+            a good headline. A quiet accounting error might never get noticed.
+            Even the word “agent” can become more fashionable in headlines.
+          </p>
+          <p>
+            So the number I’d like to see alongside these reports is the number
+            of times an agent had the opportunity to take the action in
+            question. For a database agent, how many tasks ran with write
+            access? How often did an unintended write get through? That’s a
+            question I could actually use to evaluate a change in permissions.
+          </p>
+          <footer>
+            <b>Reading the data</b>
+            <p>
+              Snapshot of the
+              <a href="https://incidentdatabase.ai/">AI Incident Database</a>
+              retrieved December 11, 2026. One row per incident ID. Dates come
+              from the
+              <a
+                href="https://incidentdatabase.ai/summaries/contributorCalendar/"
+                >contributor calendar</a
+              >. Titles, alleged developers and published
+              <a href="https://incidentdatabase.ai/taxonomies/mit/"
+                >MIT classifications</a
+              >
+              come from incident pages. Domain names are abbreviated. Automated
+              labels can be wrong.
+            </p>
+            <p>
+              Agent titles contain the standalone word “agent” or “agents.”
+              Review excluded IDs 1299, 1334, 1362 and 1390 because they refer
+              to people. This misses agents described using other terms. The
+              figures reflect reporting, editorial coverage and naming
+              conventions. They cannot measure real-world failure rates or
+              severity.
+            </p>
+          </footer>
+        </div>
+      </article>
+    </main>
+    <script src="../assets/articles/incidents-data.js"></script>
+    <script src="../assets/articles/incidents.js"></script>
+    <footer class="footer">
+      <p>2026 / Boje Deforce</p>
+      <p><a href="../index.html#writing">Thoughts</a></p>
+    </footer>
+    <script src="../assets/site.js" defer></script>
+  </body>
+</html>
