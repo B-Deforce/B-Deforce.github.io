@@ -11,7 +11,7 @@ python3 analysis/aiid/build.py /path/to/backup-20261207100658.tar.bz2
 python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
-Open [the article](http://127.0.0.1:8766/articles/how-ai-fails.html). The script checks the archive SHA-256, reads three CSV files and joins [frozen annotations](annotations.json) by incident ID. An extracted CSV directory also works but skips the checksum. Outputs are the [chart data](../../assets/articles/incidents-data.js), [aggregate results](results.json) and [review sample](review.json). The data file wraps a JSON array in a JavaScript declaration. The [chart code](../../assets/articles/incidents.js) compares the three known behavior groups. The 41 unknowns remain in the overall counts and are available through the filters. Technology labels remain in the supplementary data and results only. To regenerate the optional social image, run `node analysis/aiid/preview.cjs` with sharp installed.
+Open [the article](http://127.0.0.1:8766/articles/how-ai-fails.html). The script checks the archive SHA-256, reads three CSV files and joins [frozen annotations](annotations.json) by incident ID. An extracted CSV directory also works but skips the checksum. Outputs are the [chart data](../../assets/articles/incidents-data.js) and [aggregate results](results.json). The data file wraps a JSON array in a JavaScript declaration. The [chart code](../../assets/articles/incidents.js) compares the three known behavior groups. The 41 unknowns remain in the overall counts and are available through the filters. Technology labels remain in the supplementary data and results only. To regenerate the optional social image, run `node analysis/aiid/preview.cjs` with sharp installed.
 
 ## Which date?
 
@@ -21,7 +21,7 @@ Of 392 usable intervals, 114 were 0–7 days, 127 were 8–30, 72 were 31–90 a
 
 ## Annotation rubric
 
-One LLM (Codex) assigned two labels per incident in this session. It reviewed batches of shortened titles and description excerpts, checked full text for system and action indicators and consulted longer descriptions for ambiguous cases. This was an interactive pass with spot checks. Excerpts can omit qualifiers. A human reviewed a pilot sample after the first pass. There was no fixed API run. The frozen judgments make the calculations reproducible. Repeating the classification may give different answers.
+One LLM (Codex) assigned two labels per incident. It reviewed batches of shortened titles and description excerpts, checked full text for system and action indicators and consulted longer descriptions for ambiguous cases. This was an interactive pass with spot checks. Excerpts can omit qualifiers. There was no fixed API run. The frozen judgments make the calculations reproducible. Repeating the classification may give different answers.
 
 Use the system implicated in the reported outcome. Judge each axis independently. If multiple systems are involved and their roles cannot be separated, use unknown for the affected axis.
 
@@ -40,14 +40,6 @@ Within each axis the groups are disjoint. Across axes the same case can count tw
 For the revised behavior labels, the LLM revisited the 92 previously agentic cases, separating 66 digital from 26 physical. Classify the action at issue. An agent setting prices for a vending machine acts digitally even though the machine is physical. A vehicle steering itself acts physically even when supervised. Leave disputed control unknown. All other behavior labels and technology labels carried over unchanged.
 
 The original filter searched titles for the whole word agent or agents, ignoring case and excluding human references 1299, 1334, 1362 and 1390. All 49 matches were labeled digital agentic. The 344 remaining incidents included 17 digital agents, 26 physical agents, 260 non-agentic cases and 41 unknowns. This measures overlap. Neither method provides ground truth.
-
-## Pilot and revised review
-
-The [pilot](pilot.json) preserves both sets of judgments under the original three-way behavior rubric. A human reviewed up to two cases per original technology × behavior combination, selected by SHA-256 of “aiid-v1:” plus the decimal ID. On 17 cases, exact agreement was 10 for technology, 11 for behavior and 6 for both. Ten of 13 label disagreements involved an unknown. Two driving cases were labeled non-agentic by the reviewer and agentic by the model. This motivated the split. Pilot agreement does not validate the new labels.
-
-[Review the revised sample](review.html) before opening the annotations. Exclude all 17 pilot IDs, then take up to two records per remaining technology × behavior combination in ascending SHA-256 order of “aiid-v2:” plus the decimal ID. Sort by the same hash. This yields 16 fresh cases across eight combinations. Some combinations have no remaining cases.
-
-Have a human independently apply the behavior rubric to full titles and descriptions. The form downloads paired behavior labels, notes and exact agreement counts, including unknowns. Inspect disagreements and preserve the original decisions. Raw agreement on this small, disproportionately sampled set cannot estimate population accuracy.
 
 ## Risk labels and experiment
 

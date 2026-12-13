@@ -7,7 +7,7 @@ import re
 import statistics
 import sys
 import tarfile
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -109,19 +109,6 @@ def analyze(records, audit):
     return table
 
 
-def review_sample(records):
-    pilot = json.loads((HERE / "pilot.json").read_text())
-    excluded = {row["id"] for row in pilot["rows"]}
-    groups = defaultdict(list)
-    for r in records:
-        if r["id"] in excluded:
-            continue
-        groups[r["technology"], r["behavior"]].append(r)
-    def rank(r):
-        return hashlib.sha256(("aiid-v2:" + r["id"]).encode()).digest()
-    return sorted([r for group in groups.values() for r in sorted(group, key=rank)[:2]], key=rank)
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("source", type=Path, help="Pinned archive or extracted CSV folder")
@@ -144,10 +131,6 @@ def main():
             records, audit = assemble(Path(work))
     else:
         records, audit = assemble(source)
-    sample = review_sample(records)
-    (HERE / "review.json").write_text(json.dumps([
-        {key: r[key] for key in ("id", "title", "description", "url")} for r in sample
-    ], ensure_ascii=False, indent=2) + "\n")
     (HERE / "results.json").write_text(json.dumps(analyze(records, audit), indent=2) + "\n")
     (WEB / "incidents-data.js").write_text(
         "// AIID 2026-12-07, adapted under CC BY-SA 4.0. See analysis/aiid/README.md.\n"
