@@ -112,13 +112,14 @@
     border: none;
     font-size: clamp(10px, 2vw, 14px);
   }
-  i {
+  #bars i,
+  .row i {
     display: block;
     background: var(--violet);
     width: 72%;
     min-height: 0;
   }
-  i.orange {
+  #bars i.orange {
     background: var(--accent);
   }
   .pair {
@@ -198,6 +199,12 @@
   overflow-x: auto;
 }
 @media (max-width: 720px) {
+  #atlas #modes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    max-width: none;
+  }
   #atlas .diagram:before {
     content: "Scroll sideways to follow the bands →";
     font-size: 12px;

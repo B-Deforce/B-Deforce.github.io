@@ -24,7 +24,7 @@ const data = incidents,
   ],
   esc = (s) =>
     s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-let mode = 0,
+let mode = 2,
   dom = "",
   dev = "",
   filtered = [],
@@ -116,13 +116,6 @@ function pick(j, k) {
   el("status").scrollIntoView();
 }
 
-el("lead").textContent =
-  order[0].name +
-  " was the most common primary label, covering " +
-  order[0].n +
-  " of 572 incidents (" +
-  (order[0].n / 5.72).toFixed(1) +
-  "%).";
 function bars() {
   let vals = months.map((m) => {
     let a = data.filter((r) => r.date.startsWith(m)),
@@ -170,24 +163,30 @@ let bandName = "",
 function render() {
   band = null;
   bars();
-  let base = data.filter(
+  const month = el("month"),
+    agentOnly = el("scope").selectedIndex !== 0,
+    period = month.value
+      ? " first reported in " + month.selectedOptions[0].textContent
+      : " across all months",
+    cohort = agentOnly ? " incidents with agents in the title" : " incidents";
+  const base = data.filter(
     (r) =>
-      r.date.startsWith(el("month").value) &&
-      (!el("scope").selectedIndex || r.agent),
+      r.date.startsWith(month.value) &&
+      (!agentOnly || r.agent),
   );
-  filtered = base.filter(
-    (r) => (!dom || r.risk == dom) && (!dev || has(r, dev)),
-  );
+  const domainCases = dom ? base.filter((r) => r.risk === dom) : base;
+  const developerCases = dev ? base.filter((r) => has(r, dev)) : base;
+  filtered = dev ? domainCases.filter((r) => has(r, dev)) : domainCases;
   el("status").textContent = [
-    filtered.length + " of " + base.length + " incidents",
+    filtered.length + " of " + base.length + cohort + period,
     dom,
     dev,
   ]
     .filter(Boolean)
     .join("  ·  ");
-  function rows(id, labels, test, active) {
+  function rows(id, records, labels, test, active) {
     let items = labels
-      .map((l) => [l, base.filter((r) => test(r, l)).length])
+      .map((l) => [l, records.filter((r) => test(r, l)).length])
       .sort((a, b) => b[1] - a[1]);
     el(id).innerHTML = items
       .map(
@@ -216,11 +215,12 @@ function render() {
   }
   rows(
     "domains",
+    developerCases,
     domains.filter((d) => d != "Unknown" || data.some((r) => r.risk == d)),
     (r, d) => r.risk == d,
     dom,
   );
-  rows("devs", devs, has, dev);
+  rows("devs", domainCases, devs, has, dev);
   flow();
   limit = 10;
   cases();
