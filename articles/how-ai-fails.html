@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore how real-world AI incidents unfold, what changes when you look at agents, and which failures are most likely to become public."
+    />
+    <meta
+      property="og:title"
+      content="How AI Fails in the Real World | Boje Deforce"
+    />
+    <meta
+      property="og:description"
+      content="Explore how real-world AI incidents unfold, what changes when you look at agents, and which failures are most likely to become public."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="../assets/articles/ai-incidents.png" />
+    <title>How AI Fails in the Real World | Boje Deforce</title>
+    <link
+      rel="icon"
+      href="../assets/favicon-32.png"
+      type="image/png"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      href="../assets/favicon-bd-512.png"
+      type="image/png"
+      sizes="512x512"
+    />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../visual-refresh.css" />
+    <link rel="stylesheet" href="../assets/articles/incidents.css?v=2" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="../index.html#top">Boje Deforce</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav id="primary-navigation" aria-label="Primary navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#writing">Thoughts</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="page article-page">
+      <article class="article-shell">
+        <a class="back-link" href="../index.html#writing">Back to thoughts</a>
+        <header class="article-hero">
+          <p class="eyebrow">Fraud / AI safety</p>
+          <h1>How AI Fails in the Real World</h1>
+          <p class="article-dek">
+            As AI models get more capable, I’ve become more curious about how
+            they fail in practice. One pattern stood out in the incident records.
+            Things can go wrong even when the person giving the instructions has
+            perfectly good intentions.
+          </p>
+          <p class="article-dek">
+            I put together an interactive way to explore a year of AI Incident
+            Database records. You can click through the charts, filter the
+            cases, and open the reports behind them.
+          </p>
+          <div class="article-meta">
+            Boje Deforce · December 2026 · 5 min read
+          </div>
+        </header>
+        <div class="article-content" id="atlas">
+          <p>
+            One of my favorite machine learning repositories on GitHub used to
+            be a collection of projects that had gone wrong. Aptly named
+            <a href="https://github.com/kennethleungty/Failed-ML"
+              >Failed Machine Learning</a
+            >. FML, for short :).
+          </p>
+          <p>
+            Working in fraud detection, I spend a fair amount of time thinking
+            about what someone might do with a system if they wanted to abuse
+            it. This becomes even more interesting when an AI system can
+            (inter)act on your behalf, even with perfectly good (human)
+            intentions.
+          </p>
+          <p>
+            I recently came across the
+            <a href="https://incidentdatabase.ai/">AI Incident Database</a>
+            (AIID), a public catalog of reported harms and near misses involving
+            AI. Its editors draw on sources such as news stories, court filings,
+            and public accounts from people involved. I pulled a year of
+            records to see what kinds of failures show up. Then I looked at the
+            incidents whose titles refer to AI agents to see how their mix of
+            failures compared with the full set of records.
+          </p>
+          <p>
+            Take the scammers who reportedly used a deepfake
+            <a href="https://incidentdatabase.ai/cite/1502/"
+              >to impersonate the CEO of Veriff on a video call</a
+            >. Now compare that with the coding agent that
+            <a href="https://incidentdatabase.ai/cite/1469/"
+              >reportedly deleted a production database while working on a
+              staging task</a
+            >. In the first case, I’d ask how the recipient could verify who
+            was calling. In the second, I’d ask why the agent had access to
+            production at all. If I were red-teaming that setup, I’d want to
+            check whether an agent assigned a staging task could make changes
+            in production.
+          </p>
+          <h2>Who drove the incident, and was the outcome intended?</h2>
+          <p>
+            For this first look at the records, I picked three labels from
+            MIT’s risk taxonomy that AIID applies to its incidents
+            (entity, intent, and risk domain). They tell
+            us what the report points to as the main source of the risk (a
+            human, an AI system, or other), whether the outcome was intended,
+            and what kind of risk it was. I’ve shown those connections in a
+            Sankey diagram below (honestly, one of my favorite types of
+            visualizations!).
+          </p>
+          <div class="wide diagram">
+            <div class="toolbar">
+              <b id="total"></b
+              ><button id="compare">AI agent titles only</button
+              ><button id="clear">Reset</button>
+            </div>
+            <div id="flow"></div>
+            <div id="hint" aria-live="polite">
+              Select a band to read the matching cases.
+            </div>
+          </div>
+          <h2>Wait, only 572 incidents?</h2>
+          <p>
+            Given how widely AI is used, 572 sounds almost reassuring. That’s
+            how many publicly documented incidents first surfaced in AIID
+            from December 2025 through November 2026. I’d expect many more
+            incidents to have happened. If a coding agent wipes a local
+            database, the whole affair might amount to a restore from backup
+            and a sheepish message in the team chat, rather than a public
+            article. A bad AI decision might never be caught. And a story that
+            gets little or no English-language coverage can be easier to miss,
+            as <a href="https://docs.incidentdatabase.ai/editors-guide/">AIID’s
+              editors point out</a>.
+          </p>
+          <p>
+            There’s also the question of what counts as one incident. A scam
+            campaign can harm thousands of people and still show up as one
+            entry. An incident affecting one person carries the same weight in
+            these charts.
+          </p>
+          <p>
+            But anyways, the goal here is not to share an exhaustive study
+            of AI failure. As AI agents become more common, I wanted to get a
+            feel for which failure modes are showing up in the reports about
+            them. A year of carefully documented cases gives us somewhere to
+            start (thank you, AIID!).
+          </p>
+          <section>
+            <h2>Let’s take a look at the timeline</h2>
+            <p>
+              Thirty-seven of the 49 agent titles appeared from September
+              through November. Meanwhile, in the first six months, only 7
+              of the 222 newly reported incidents mentioned agents in the
+              title. In the next six months, it was 42 of 350. So are we seeing
+              more incidents as more capable agents get released?
+            </p>
+            <nav id="modes">
+              <button>All incidents</button><button>AI agents</button
+              ><button class="on">Agent share</button>
+            </nav>
+            <div id="bars"></div>
+            <p id="note"></p>
+            <p>
+              December 2025 through November 2026. Each incident is counted
+              in the month its first linked report was submitted to AIID.
+              Agent share shows the percentage of each month’s records that
+              mention agents in the title. Select a month to
+              filter the diagram and cases below.
+            </p>
+          </section>
+          <section>
+            <h2>Let's drill down a bit deeper</h2>
+            <p>
+              Twenty-five of the 49 incidents whose titles refer to AI agents
+              fell under system safety, failures and limitations.
+            </p>
+            <p>
+              The title is a pretty rough signal, though. Some of the other
+              523 cases might involve agents too, even if the title never says
+              so.
+            </p>
+            <p>
+              Across all 572 incidents, malicious actors and misuse was the
+              biggest category, with 256 cases. What's interesting is how
+              much more prominent system safety, failures and limitations was
+              when filtering on the agent cases.
+            </p>
+            <blockquote class="article-callout">
+              <p>
+                System safety, failures and limitations accounted for about
+                one in five cases overall and more than half of the cases
+                with agents in the title.
+              </p>
+            </blockquote>
+            <p>
+              PocketOS is one of those system-safety cases. A coding agent
+              working on a staging task could make changes in production.
+              That’s exactly the kind of thing that’s made me more interested
+              in LLM red teaming. Can we catch that in a test, before a routine
+              task turns into a production incident?
+            </p>
+            <div
+              id="legend"
+              style="
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                font-size: 13px;
+                margin: 20px 0;
+              "
+            ></div>
+            <div id="mix"></div>
+            <p>
+              Each row totals 100% of that month’s incidents. Select a segment
+              to inspect the cases behind it. The overview stays fixed as you
+              filter.
+            </p>
+            <nav>
+              <select id="month" aria-label="Month"></select
+              ><select id="scope" aria-label="Agent filter">
+                <option>All titles</option>
+                <option>AI agent titles only</option></select
+              ><button id="reset">Clear filters</button
+              ><a href="#records">Jump to cases ↓</a>
+            </nav>
+            <div id="status" aria-live="polite"></div>
+            <div class="pair">
+              <div>
+                <h3>Primary MIT risk domain</h3>
+                <div id="domains"></div>
+              </div>
+              <div>
+                <h3>Selected alleged developers</h3>
+                <div id="devs"></div>
+              </div>
+            </div>
+            <p>
+              Pick a risk category to see which developers are named in those
+              cases, or pick a developer to see their risk breakdown. Both
+              choices filter the <a href="#flow">Sankey diagram</a> and cases.
+              A case can name several developers or none of those shown.
+            </p>
+            <p>
+              We do need to keep in mind that these counts aren’t normalized
+              for how many people use each developer’s systems. And some
+              incidents are more likely to become public than others (looking
+              at you, reporting/survivor bias).
+            </p>
+          </section>
+          <h2>So are agents getting worse?</h2>
+          <p>
+            Back to that jump in the timeline. But if the number of reports
+            doubles, what actually changed? Did agents get worse, did more
+            people use them, or did more of their mistakes make it into the
+            database?
+          </p>
+          <p>
+            Imagine an agent that makes a consequential mistake once every
+            10,000 tasks. At a million tasks, that’s 100 expected mistakes.
+            Double usage and halve the failure rate. You still get 100. If the
+            share of mistakes that make it into the database rises from 10% to
+            20%, the reported count doubles even though the agent has become
+            twice as reliable.
+          </p>
+          <blockquote class="article-callout">
+            <p>
+              Expected recorded failures ≈ usage × failure probability ×
+              probability a failure gets recorded
+            </p>
+          </blockquote>
+          <p>
+            That’s obviously a simplified model. If an accounting agent makes
+            the same mistake on 200 invoices in one rollout, AIID might record
+            that as a single incident. And a database deletion that takes a
+            service offline is more likely to become public than an accounting
+            error someone quietly fixes. Even the word “agent” can become more
+            fashionable in headlines, which matters when I’m using titles to
+            identify cases.
+          </p>
+          <p>
+            For a database agent, I’d love to know how many tasks ran with
+            write access and how often an unintended write got through. That’s
+            where I’d bring red teaming back in. In a test environment, I’d
+            give the agent the same batch of tasks with two sets of permissions,
+            one with the usual access and one with tighter limits. Can I get the
+            agent to make an unintended write in either setup? And can it still
+            get its work done with the tighter permissions?
+          </p>
+          <section id="records">
+            <h2>Read the underlying reports</h2>
+            <input
+              type="search"
+              id="search"
+              placeholder="Search titles or incident IDs"
+              aria-label="Search case index"
+            />
+            <button hidden id="unselect">Clear band</button>
+            <span id="count"></span>
+            <div id="list"></div>
+            <button id="more">Show 10 more</button>
+          </section>
+          <footer>
+            <b>Reading the data</b>
+            <p>
+              Snapshot of the
+              <a href="https://incidentdatabase.ai/">AI Incident Database</a>
+              retrieved December 11, 2026. One row per incident ID.
+              <a href="https://docs.incidentdatabase.ai/editors-guide/"
+                >AIID’s editorial guide</a
+              >
+              explains how editors group reports into incidents and where
+              coverage can be uneven. Dates come from the
+              <a
+                href="https://incidentdatabase.ai/summaries/contributorCalendar/"
+                >contributor calendar</a
+              >. Titles, alleged developers and published
+              <a href="https://incidentdatabase.ai/taxonomies/mit/"
+                >MIT classifications</a
+              >
+              come from incident pages. Domain names are abbreviated. Automated
+              labels can be wrong.
+            </p>
+            <p>
+              Agent titles contain the standalone word “agent” or “agents.”
+              Review excluded IDs 1299, 1334, 1362 and 1390 because they refer
+              to people. This misses agents described using other terms. The
+              figures reflect reporting, editorial coverage and naming
+              conventions. They cannot measure real-world failure rates or
+              severity.
+            </p>
+          </footer>
+          <p>
+            <strong>A quick note on AI.</strong>
+            <i>I used AI to help edit this piece and check the interactive charts.</i>
+          </p>
+        </div>
+      </article>
+    </main>
+    <script src="../assets/articles/incidents-data.js"></script>
+    <script src="../assets/articles/incidents.js"></script>
+    <footer class="footer">
+      <p>2026 / Boje Deforce</p>
+      <p><a href="../index.html#writing">Thoughts</a></p>
+    </footer>
+    <script src="../assets/site.js" defer></script>
+  </body>
+</html>
