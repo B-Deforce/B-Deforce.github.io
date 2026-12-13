@@ -33,7 +33,7 @@
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="../visual-refresh.css" />
-    <link rel="stylesheet" href="../assets/articles/incidents.css?v=4" />
+    <link rel="stylesheet" href="../assets/articles/incidents.css?v=5" />
   </head>
   <body>
     <header class="site-header">
@@ -183,7 +183,6 @@
             <nav id="modes" aria-label="Timeline comparison">
               <button>All incidents</button>
               <button class="on">Behavior</button>
-              <button>Technology</button>
             </nav>
             <div id="series"></div>
             <div id="bars"></div>
@@ -201,18 +200,21 @@
               That got me 49 cases. But what about a self-driving car?
             </p>
             <p>
-              So I asked an LLM to look at each title and description.
-              Was a large language model involved? And what did the AI
-              actually do? Say I need to get to the airport. A chatbot
+              So I asked an LLM to read each title and description and
+              figure out what the AI actually did. Say I need to get to
+              the airport. A chatbot
               suggesting a route is non-agentic. An assistant booking me
               a ride is a digital agent. The robotaxi driving me there?
               A physical agent.
             </p>
             <p>
               My little title search picked up 49 of the 66 digital agent
-              cases and none of the 26 physical ones. In 41 cases I couldn’t
-              tell what the AI did, and in 281 I couldn’t tell whether an
-              LLM was involved.
+              cases and none of the 26 physical ones. That leaves 260
+              non-agentic cases and 41 I’ve marked as “unknown”.
+              Take the <a href="https://incidentdatabase.ai/cite/1792/">hospital
+              employee who uploaded a spreadsheet with patient data</a>
+              to an AI tool. We know what the employee did. What did the
+              tool do with it? Your guess is as good as mine.
             </p>
             <blockquote class="article-callout">
               <p>
@@ -224,13 +226,6 @@
             <p>
               And those physical agents? A whopping 25 of 26 fell into
               that same category. I’m glad I split them out.
-            </p>
-            <p>
-              Comparing technologies, that same safety category shows up in
-              23 of 72 LLM cases and 33 of 40 non-LLM cases. Given how much
-              driving there is in that second group, and how often I couldn’t
-              tell which technology was involved, I’d be very hesitant to
-              rank them.
             </p>
             <div id="distribution"></div>
             <div
@@ -341,8 +336,8 @@
               <a href="https://incidentdatabase.ai/taxonomies/mit/">MIT risk labels</a>
               are largely automated and can be wrong. A 17-case pilot review led me to
               split digital and physical agents. The revised labels still need
-              <a href="../analysis/aiid/review.html">a fresh review</a>. Unknowns sit out
-              each comparison separately. These counts reflect public coverage
+              <a href="../analysis/aiid/review.html">a fresh review</a>. The 41 unknowns count
+              towards the total but sit out the behavior comparison. These counts reflect public coverage
               and tell us little about failure rates per task.
             </p>
             <p>
@@ -360,8 +355,8 @@
         </div>
       </article>
     </main>
-    <script src="../assets/articles/incidents-data.js?v=4"></script>
-    <script src="../assets/articles/incidents.js?v=4"></script>
+    <script src="../assets/articles/incidents-data.js?v=5"></script>
+    <script src="../assets/articles/incidents.js?v=5"></script>
     <footer class="footer">
       <p>2026 / Boje Deforce</p>
       <p><a href="../index.html#writing">Thoughts</a></p>

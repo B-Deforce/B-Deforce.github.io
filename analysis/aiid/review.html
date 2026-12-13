@@ -14,7 +14,6 @@ button {background: #314f45; color: white; border-radius: .4rem; cursor: pointer
 </style>
 <h1>Would you label these the same way?</h1>
 <p>Judge each case from the title and description alone. Pick one answer per question. The original labels stay hidden until you finish. Answers stay on this page until you download them. Reloading clears them.</p>
-<p><b>Technology.</b> Use LLM-based for explicit language models or named language assistants doing language or coding tasks. Use non-LLM-based for dedicated systems like face matching or vehicle control. If all you know is “AI”, “chatbot” or synthetic media, choose unknown.</p>
 <p><b>Behavior.</b> What did the system itself do? Choose based on the action, even if a person gave it the goal.</p>
 <ul>
 <li><b>Digital agentic</b> · Chose and carried out a step in software, like sending an email or changing a file.</li>
@@ -28,7 +27,7 @@ button {background: #314f45; color: white; border-radius: .4rem; cursor: pointer
 <script type="module">
 const form = document.querySelector("form");
 const status = document.querySelector("[role=status]");
-const levels = {technology: ["LLM-based","non-LLM-based","unknown"], behavior: ["digital agentic", "physical agentic","non-agentic","unknown"]};
+const options = ["digital agentic", "physical agentic", "non-agentic", "unknown"];
 async function read(path) {
   const response = await fetch(path);
   if (!response.ok) throw Error(path);
@@ -47,14 +46,11 @@ try {
     add(box,"legend", (index+1) + " / " + cases.length + " · #" + id);
     add(box,"strong",title);
     add(box,"p",description);
-    for (const [field, options] of Object.entries(levels)) {
-      const label = add(box,"label",field === "technology" ? "Technology " : "Behavior ");
-      const select = add(label,"select","");
-      select.required = true;
-      select.name = id + field;
-      select.add(new Option("Choose…",""));
-      options.forEach(value => select.add(new Option(value,value)));
-    }
+    const select = add(add(box,"label","Behavior "),"select","");
+    select.required = true;
+    select.name = id + "behavior";
+    select.add(new Option("Choose…",""));
+    options.forEach(value => select.add(new Option(value,value)));
     add(add(box,"label","Evidence or uncertainty (optional)"),"input","").name = id + "notes";
   });
   form.querySelector("button").disabled = false;
@@ -64,17 +60,14 @@ try {
     const values = new FormData(form);
     try {
       const original = await read("annotations.json?v=2");
-      const matches = {technology: 0, behavior: 0};
+      const matches = {behavior: 0};
       const rows = cases.map(({id}) => {
-        const human = {};
-        for (const field of Object.keys(levels)) {
-          human[field] = values.get(id + field);
-          if (original[id][field] === human[field]) matches[field]++;
-        }
-        return {id, human, original: original[id], notes: values.get(id + "notes")};
+        const human = {behavior: values.get(id + "behavior")};
+        const behavior = original[id].behavior;
+        if (behavior === human.behavior) matches.behavior++;
+        return {id, human, original: {behavior}, notes: values.get(id + "notes")};
       });
-      status.textContent = "Exact agreement on this sample only. " + Object.entries(matches)
-        .map(([key,n]) => key + " " + n + "/" + rows.length).join(" · ");
+      status.textContent = "Behavior agreement on this sample only · " + matches.behavior + "/" + rows.length;
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob([JSON.stringify({matches,rows},null,2)], {type:"application/json"}));
       link.download = "aiid-review-v2.json";

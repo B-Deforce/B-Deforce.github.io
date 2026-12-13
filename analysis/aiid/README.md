@@ -11,7 +11,7 @@ python3 analysis/aiid/build.py /path/to/backup-20261207100658.tar.bz2
 python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
-Open [the article](http://127.0.0.1:8766/articles/how-ai-fails.html). The script checks the archive SHA-256, reads three CSV files and joins [frozen annotations](annotations.json) by incident ID. An extracted CSV directory also works but skips the checksum. Outputs are the [chart data](../../assets/articles/incidents-data.js), [aggregate results](results.json) and [review sample](review.json). The data file wraps a JSON array in a JavaScript declaration. The [chart code](../../assets/articles/incidents.js) calculates percentages within each group. To regenerate the optional social image, run `node analysis/aiid/preview.cjs` with sharp installed.
+Open [the article](http://127.0.0.1:8766/articles/how-ai-fails.html). The script checks the archive SHA-256, reads three CSV files and joins [frozen annotations](annotations.json) by incident ID. An extracted CSV directory also works but skips the checksum. Outputs are the [chart data](../../assets/articles/incidents-data.js), [aggregate results](results.json) and [review sample](review.json). The data file wraps a JSON array in a JavaScript declaration. The [chart code](../../assets/articles/incidents.js) compares the three known behavior groups. The 41 unknowns remain in the overall counts and are available through the filters. Technology labels remain in the supplementary data and results only. To regenerate the optional social image, run `node analysis/aiid/preview.cjs` with sharp installed.
 
 ## Which date?
 
@@ -47,7 +47,7 @@ The [pilot](pilot.json) preserves both sets of judgments under the original thre
 
 [Review the revised sample](review.html) before opening the annotations. Exclude all 17 pilot IDs, then take up to two records per remaining technology × behavior combination in ascending SHA-256 order of “aiid-v2:” plus the decimal ID. Sort by the same hash. This yields 16 fresh cases across eight combinations. Some combinations have no remaining cases.
 
-Have a human independently apply the rubric to full titles and descriptions. The form downloads paired labels, notes and exact agreement counts separately per axis, including unknowns. Inspect disagreements and preserve the original decisions. Raw agreement on this small, disproportionately sampled set cannot estimate population accuracy.
+Have a human independently apply the behavior rubric to full titles and descriptions. The form downloads paired behavior labels, notes and exact agreement counts, including unknowns. Inspect disagreements and preserve the original decisions. Raw agreement on this small, disproportionately sampled set cannot estimate population accuracy.
 
 ## Risk labels and experiment
 
