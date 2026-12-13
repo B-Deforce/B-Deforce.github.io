@@ -1,4 +1,4 @@
-# How AI Fails in the Real World
+# A Closer Look at Recent AI Failures
 
 Exploratory analysis of the [AI Incident Database](https://incidentdatabase.ai/research/snapshots/) (AIID), December 7, 2026. Incident data adapted by selecting records, joining reports and taxonomy fields, and adding annotations. The database and derived data are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Individual source articles retain their own rights.
 
@@ -21,7 +21,7 @@ Of 392 usable intervals, 114 were 0–7 days, 127 were 8–30, 72 were 31–90 a
 
 ## Annotation rubric
 
-One LLM (Codex) assigned two labels per incident in this session. It reviewed batches of shortened titles and description excerpts, checked full text for system and action indicators and consulted longer descriptions for ambiguous cases. This was an interactive pass with spot checks. Excerpts can omit qualifiers. There was no independent annotator or fixed API run. The frozen judgments make the calculations reproducible. Repeating the classification may give different answers.
+One LLM (Codex) assigned two labels per incident in this session. It reviewed batches of shortened titles and description excerpts, checked full text for system and action indicators and consulted longer descriptions for ambiguous cases. This was an interactive pass with spot checks. Excerpts can omit qualifiers. A human reviewed a pilot sample after the first pass. There was no fixed API run. The frozen judgments make the calculations reproducible. Repeating the classification may give different answers.
 
 Use the system implicated in the reported outcome. Judge each axis independently. If multiple systems are involved and their roles cannot be separated, use unknown for the affected axis.
 
@@ -30,19 +30,24 @@ Use the system implicated in the reported outcome. Judge each axis independently
 | Technology | LLM-based | Explicit language model or named language assistant performing a language or coding task. |
 | Technology | non-LLM-based | Dedicated sensing, matching, classification or vehicle control is the relevant function. This is an inference about that component. A larger product could still include an LLM. |
 | Technology | unknown | Generic AI, unspecified chatbot, synthetic image, audio or video alone, or unclear model role. |
-| Behavior | agentic | System selects and executes actions towards a goal, including external tool use, autonomous posting or driving. |
-| Behavior | non-agentic | System supplies a prediction, match, answer or generated content for a person to use. A person acting on advice does not make the system agentic. |
+| Behavior | digital agentic | System chooses and carries out an action in software, such as booking a ride or editing files. |
+| Behavior | physical agentic | System controls movement in the physical environment, such as navigating a vehicle or robot. |
+| Behavior | non-agentic | System supplies a prediction, match, answer or generated content for a person to use. Human execution or a fixed rule acting on a score counts here. |
 | Behavior | unknown | Unclear whether the system acted, was engaged or only supported a person. |
 
-Within each axis the groups are disjoint. Across axes the same case can count twice. Keep unknowns in totals and report them separately, excluding them only from the corresponding pair. Unknown technology in 281 of 393 makes generalization particularly risky. Driving cases can influence both comparisons. Counts have no exposure denominator, severity weighting or adjustment for differences in application or reporting.
+Within each axis the groups are disjoint. Across axes the same case can count twice. Keep unknowns in totals and report them separately, excluding them only from the corresponding comparison. Unknown technology in 281 of 393 makes generalization particularly risky. Driving cases can influence both comparisons. Counts have no exposure denominator, severity weighting or adjustment for differences in application or reporting.
 
-For comparison, the old filter searched titles for the whole word agent or agents, ignoring case and excluding human references 1299, 1334, 1362 and 1390. On the same occurrence cohort, 49 matched, all labeled agentic. The remaining 344 included 43 agentic, 260 non-agentic and 41 unknown. This measures overlap. Neither method provides ground truth.
+For the revised behavior labels, the LLM revisited the 92 previously agentic cases, separating 66 digital from 26 physical. Classify the action at issue. An agent setting prices for a vending machine acts digitally even though the machine is physical. A vehicle steering itself acts physically even when supervised. Leave disputed control unknown. All other behavior labels and technology labels carried over unchanged.
 
-## Human validation pending
+The original filter searched titles for the whole word agent or agents, ignoring case and excluding human references 1299, 1334, 1362 and 1390. All 49 matches were labeled digital agentic. The 344 remaining incidents included 17 digital agents, 26 physical agents, 260 non-agentic cases and 41 unknowns. This measures overlap. Neither method provides ground truth.
 
-[Review the sample](review.html) before opening the annotations. Within each observed technology × behavior combination the build takes up to two records in ascending SHA-256 order of “aiid-v1:” plus the decimal ID, then interleaves by that same hash. The 17 cases cover all nine combinations. One stratum has only one record. This is a purposive check of rare categories as well as common ones.
+## Pilot and revised review
 
-Have a human independently apply the rubric to the full titles and descriptions. The form downloads the paired labels, notes and exact agreement counts separately per axis, including unknowns. Inspect disagreements and record adjudications before revising any labels. Preserve the original sample and decisions. Raw agreement on this small, disproportionately sampled set cannot estimate population accuracy.
+The [pilot](pilot.json) preserves both sets of judgments under the original three-way behavior rubric. A human reviewed up to two cases per original technology × behavior combination, selected by SHA-256 of “aiid-v1:” plus the decimal ID. On 17 cases, exact agreement was 10 for technology, 11 for behavior and 6 for both. Ten of 13 label disagreements involved an unknown. Two driving cases were labeled non-agentic by the reviewer and agentic by the model. This motivated the split. Pilot agreement does not validate the new labels.
+
+[Review the revised sample](review.html) before opening the annotations. Exclude all 17 pilot IDs, then take up to two records per remaining technology × behavior combination in ascending SHA-256 order of “aiid-v2:” plus the decimal ID. Sort by the same hash. This yields 16 fresh cases across eight combinations. Some combinations have no remaining cases.
+
+Have a human independently apply the rubric to full titles and descriptions. The form downloads paired labels, notes and exact agreement counts separately per axis, including unknowns. Inspect disagreements and preserve the original decisions. Raw agreement on this small, disproportionately sampled set cannot estimate population accuracy.
 
 ## Risk labels and experiment
 

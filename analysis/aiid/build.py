@@ -19,7 +19,7 @@ DIGEST = "050dfebdd1a3c809e7492988df65cd5ba388d0e9e4f966c6fe6e0eee9cfb3893"
 MONTHS = ["2025-12"] + [f"2026-{m:02d}" for m in range(1, 12)]
 HUMANS = {"1299", "1334", "1362", "1390"}
 DIMENSIONS = {"technology": ["LLM-based", "non-LLM-based", "unknown"],
-              "behavior": ["agentic", "non-agentic", "unknown"]}
+              "behavior": ["digital agentic", "physical agentic", "non-agentic", "unknown"]}
 
 
 def read_csv(folder, name):
@@ -110,11 +110,15 @@ def analyze(records, audit):
 
 
 def review_sample(records):
+    pilot = json.loads((HERE / "pilot.json").read_text())
+    excluded = {row["id"] for row in pilot["rows"]}
     groups = defaultdict(list)
     for r in records:
+        if r["id"] in excluded:
+            continue
         groups[r["technology"], r["behavior"]].append(r)
     def rank(r):
-        return hashlib.sha256(("aiid-v1:" + r["id"]).encode()).digest()
+        return hashlib.sha256(("aiid-v2:" + r["id"]).encode()).digest()
     return sorted([r for group in groups.values() for r in sorted(group, key=rank)[:2]], key=rank)
 
 

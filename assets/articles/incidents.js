@@ -118,7 +118,8 @@ function pick(j, k) {
 
 const cohorts = [
   { name: "All incidents", records: data },
-  { name: "Agentic", field: "behavior", value: "agentic" },
+  { name: "Digital agents", field: "behavior", value: "digital agentic" },
+  { name: "Physical agents", field: "behavior", value: "physical agentic" },
   { name: "Non-agentic", field: "behavior", value: "non-agentic" },
   { name: "LLM-based", field: "technology", value: "LLM-based" },
   { name: "Non-LLM-based", field: "technology", value: "non-LLM-based" },
@@ -138,7 +139,7 @@ for (const group of cohorts) {
 }
 
 function bars() {
-  const indices = [[0], [1, 2], [3, 4]][mode];
+  const indices = [[0], [1, 2, 3], [4, 5]][mode];
   const groups = indices.map((index) => cohorts[index]);
   const maximum = Math.max(1, ...groups.flatMap((group) => group.monthly));
   el("series").innerHTML = groups.map((group) =>
@@ -178,7 +179,7 @@ function bars() {
 }
 
 function comparisonTable() {
-  const headers = cohorts.slice(1, 5);
+  const headers = cohorts.slice(1, 6);
   const table = document.createElement("table");
   table.innerHTML = "<caption>Share of each group by primary risk domain</caption>" +
     "<thead><tr><th>Risk domain</th>" + headers.map((group) =>

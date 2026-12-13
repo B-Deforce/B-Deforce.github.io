@@ -15,13 +15,20 @@ button {background: #314f45; color: white; border-radius: .4rem; cursor: pointer
 <h1>Would you label these the same way?</h1>
 <p>Judge each case from the title and description alone. Pick one answer per question. The original labels stay hidden until you finish. Answers stay on this page until you download them. Reloading clears them.</p>
 <p><b>Technology.</b> Use LLM-based for explicit language models or named language assistants doing language or coding tasks. Use non-LLM-based for dedicated systems like face matching or vehicle control. If all you know is “AI”, “chatbot” or synthetic media, choose unknown.</p>
-<p><b>Behavior.</b> Use agentic if the system chooses and executes steps towards a goal, like navigating or posting on its own. Producing content, advice or a match for a person is non-agentic. If you can’t tell what the system did, choose unknown.</p>
+<p><b>Behavior.</b> What did the system itself do? Choose based on the action, even if a person gave it the goal.</p>
+<ul>
+<li><b>Digital agentic</b> · Chose and carried out a step in software, like sending an email or changing a file.</li>
+<li><b>Physical agentic</b> · Controlled movement in the world, like steering a car or navigating a robot.</li>
+<li><b>Non-agentic</b> · Produced an answer, prediction or draft for someone else to use. A fixed rule acting on a score also fits here.</li>
+<li><b>Unknown</b> · The report leaves the system’s role unclear. A person uploading a file tells us nothing about what the AI did next.</li>
+</ul>
+<p>A chatbot suggesting a route is non-agentic. An assistant booking the ride is digital agentic. The robotaxi driving it is physical agentic.</p>
 <form><div></div><button disabled>Compare and download review</button></form>
 <p role="status">Loading cases…</p>
 <script type="module">
 const form = document.querySelector("form");
 const status = document.querySelector("[role=status]");
-const levels = {technology: ["LLM-based","non-LLM-based","unknown"], behavior: ["agentic","non-agentic","unknown"]};
+const levels = {technology: ["LLM-based","non-LLM-based","unknown"], behavior: ["digital agentic", "physical agentic","non-agentic","unknown"]};
 async function read(path) {
   const response = await fetch(path);
   if (!response.ok) throw Error(path);
@@ -34,7 +41,7 @@ function add(parent, tag, text) {
   return item;
 }
 try {
-  const cases = await read("review.json");
+  const cases = await read("review.json?v=2");
   cases.forEach(({id,title,description}, index) => {
     const box = add(form.querySelector("div"), "fieldset", "");
     add(box,"legend", (index+1) + " / " + cases.length + " · #" + id);
@@ -56,7 +63,7 @@ try {
     event.preventDefault();
     const values = new FormData(form);
     try {
-      const original = await read("annotations.json");
+      const original = await read("annotations.json?v=2");
       const matches = {technology: 0, behavior: 0};
       const rows = cases.map(({id}) => {
         const human = {};
@@ -70,7 +77,7 @@ try {
         .map(([key,n]) => key + " " + n + "/" + rows.length).join(" · ");
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob([JSON.stringify({matches,rows},null,2)], {type:"application/json"}));
-      link.download = "aiid-review.json";
+      link.download = "aiid-review-v2.json";
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 10000);
     } catch { status.textContent = "Couldn’t load the comparison. Keep this page open and try again."; }

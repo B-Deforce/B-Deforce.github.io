@@ -17,7 +17,7 @@ const diagram = node.innerHTML.replace(/^<svg[^>]*>/, "").replace("</svg>", "");
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1020 535">
 <rect width="100%" height="100%" fill="#f5f3ef"/>
 <g font-family="monospace" font-size="15" fill="#312b26">
-<text x="28" y="35" font-size="22" font-weight="bold">How AI Fails in the Real World</text>
+<text x="28" y="35" font-size="22" font-weight="bold">A Closer Look at Recent AI Failures</text>
 <text x="990" y="35" text-anchor="end">${data.length} incidents · Dec 2025 – Nov 2026</text>
 <g transform="translate(20 80)">${diagram}</g></g></svg>`;
 sharp(Buffer.from(svg)).png().toFile(path.join(folder, "ai-incidents.png"));

@@ -231,7 +231,7 @@
 }
 #atlas #bars > div {
   flex: 1;
-  min-width: 42px;
+  min-width: 60px;
   text-align: center;
   font-size: clamp(9px, 2vw, 14px);
 }
@@ -241,6 +241,12 @@
 }
 #atlas #bars button:nth-child(2) i {
   background: var(--accent);
+}
+#series span:nth-child(3) {
+  border-color: #418073;
+}
+#atlas #bars button:nth-child(3) i {
+  background: #418073;
 }
 #atlas #distribution {
   overflow-x: auto;

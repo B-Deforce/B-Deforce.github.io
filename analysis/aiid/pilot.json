@@ -1,0 +1,212 @@
+{
+  "matches": {
+    "technology": 10,
+    "behavior": 11
+  },
+  "rows": [
+    {
+      "id": "1430",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "agentic"
+      },
+      "original": {
+        "technology": "LLM-based",
+        "behavior": "non-agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1720",
+      "human": {
+        "technology": "non-LLM-based",
+        "behavior": "non-agentic"
+      },
+      "original": {
+        "technology": "non-LLM-based",
+        "behavior": "non-agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1679",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "non-agentic"
+      },
+      "original": {
+        "technology": "unknown",
+        "behavior": "non-agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1633",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "agentic"
+      },
+      "original": {
+        "technology": "LLM-based",
+        "behavior": "agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1799",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "agentic"
+      },
+      "original": {
+        "technology": "unknown",
+        "behavior": "agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1701",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "non-agentic"
+      },
+      "original": {
+        "technology": "unknown",
+        "behavior": "non-agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1471",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "agentic"
+      },
+      "original": {
+        "technology": "unknown",
+        "behavior": "agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1441",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "agentic"
+      },
+      "original": {
+        "technology": "LLM-based",
+        "behavior": "agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1792",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "non-agentic"
+      },
+      "original": {
+        "technology": "unknown",
+        "behavior": "unknown"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1868",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "non-agentic"
+      },
+      "original": {
+        "technology": "unknown",
+        "behavior": "unknown"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1645",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "non-agentic"
+      },
+      "original": {
+        "technology": "LLM-based",
+        "behavior": "non-agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1547",
+      "human": {
+        "technology": "non-LLM-based",
+        "behavior": "non-agentic"
+      },
+      "original": {
+        "technology": "non-LLM-based",
+        "behavior": "agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1492",
+      "human": {
+        "technology": "unknown",
+        "behavior": "unknown"
+      },
+      "original": {
+        "technology": "LLM-based",
+        "behavior": "unknown"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1832",
+      "human": {
+        "technology": "non-LLM-based",
+        "behavior": "non-agentic"
+      },
+      "original": {
+        "technology": "non-LLM-based",
+        "behavior": "agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1305",
+      "human": {
+        "technology": "non-LLM-based",
+        "behavior": "non-agentic"
+      },
+      "original": {
+        "technology": "non-LLM-based",
+        "behavior": "non-agentic"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1782",
+      "human": {
+        "technology": "LLM-based",
+        "behavior": "unknown"
+      },
+      "original": {
+        "technology": "LLM-based",
+        "behavior": "unknown"
+      },
+      "notes": ""
+    },
+    {
+      "id": "1552",
+      "human": {
+        "technology": "non-LLM-based",
+        "behavior": "non-agentic"
+      },
+      "original": {
+        "technology": "non-LLM-based",
+        "behavior": "unknown"
+      },
+      "notes": ""
+    }
+  ]
+}

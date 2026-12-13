@@ -148,27 +148,48 @@
     }
   },
   "behavior": {
-    "agentic": {
-      "n": 92,
+    "digital agentic": {
+      "n": 66,
       "domains": {
-        "7. AI system safety, failures, and limitations": 62,
+        "7. AI system safety, failures, and limitations": 37,
         "4. Malicious Actors & Misuse": 13,
         "2. Privacy & Security": 13,
-        "5. Human-Computer Interaction": 4
+        "5. Human-Computer Interaction": 3
       },
       "monthly": [
+        2,
+        0,
         6,
-        4,
-        6,
+        2,
         5,
-        7,
-        13,
-        6,
-        13,
+        12,
+        5,
+        12,
         2,
         8,
-        12,
-        10
+        9,
+        3
+      ]
+    },
+    "physical agentic": {
+      "n": 26,
+      "domains": {
+        "7. AI system safety, failures, and limitations": 25,
+        "5. Human-Computer Interaction": 1
+      },
+      "monthly": [
+        4,
+        4,
+        0,
+        3,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        3,
+        7
       ]
     },
     "non-agentic": {
@@ -226,7 +247,7 @@
   },
   "behaviorByTechnology": {
     "LLM-based": {
-      "agentic": {
+      "digital agentic": {
         "n": 27,
         "domains": {
           "7. AI system safety, failures, and limitations": 16,
@@ -246,6 +267,24 @@
           0,
           3,
           2,
+          0
+        ]
+      },
+      "physical agentic": {
+        "n": 0,
+        "domains": {},
+        "monthly": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0
         ]
       },
@@ -299,7 +338,25 @@
       }
     },
     "non-LLM-based": {
-      "agentic": {
+      "digital agentic": {
+        "n": 0,
+        "domains": {},
+        "monthly": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "physical agentic": {
         "n": 26,
         "domains": {
           "7. AI system safety, failures, and limitations": 25,
@@ -365,7 +422,7 @@
       }
     },
     "unknown": {
-      "agentic": {
+      "digital agentic": {
         "n": 39,
         "domains": {
           "7. AI system safety, failures, and limitations": 21,
@@ -386,6 +443,24 @@
           5,
           7,
           3
+        ]
+      },
+      "physical agentic": {
+        "n": 0,
+        "domains": {},
+        "monthly": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ]
       },
       "non-agentic": {
@@ -443,11 +518,12 @@
   },
   "keywordComparison": {
     "True": {
-      "agentic": 49
+      "digital agentic": 49
     },
     "False": {
       "non-agentic": 260,
-      "agentic": 43,
+      "physical agentic": 26,
+      "digital agentic": 17,
       "unknown": 41
     }
   }
