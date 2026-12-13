@@ -33,7 +33,7 @@
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="../visual-refresh.css" />
-    <link rel="stylesheet" href="../assets/articles/incidents.css?v=2" />
+    <link rel="stylesheet" href="../assets/articles/incidents.css?v=3" />
   </head>
   <body>
     <header class="site-header">
@@ -98,15 +98,14 @@
             (AIID), a public catalog of reported harms and near misses involving
             AI. Its editors draw on sources such as news stories, court filings,
             and public accounts from people involved. I pulled a year of
-            records to see what kinds of failures show up. Then I looked at the
-            incidents whose titles refer to AI agents to see how their mix of
-            failures compared with the full set of records.
+            records to see what kinds of failures show up. Was the AI giving someone
+            advice, or could it actually go ahead and do something?
           </p>
           <p>
-            Take the scammers who reportedly used a deepfake
-            <a href="https://incidentdatabase.ai/cite/1502/"
-              >to impersonate the CEO of Veriff on a video call</a
-            >. Now compare that with the coding agent that
+            Take the scammers who reportedly
+            <a href="https://incidentdatabase.ai/cite/1505/"
+              >cloned a daughter’s voice to convince her mother she’d been kidnapped</a
+            >. Now compare that with the coding agent at PocketOS that
             <a href="https://incidentdatabase.ai/cite/1469/"
               >reportedly deleted a production database while working on a
               staging task</a
@@ -130,7 +129,7 @@
           <div class="wide diagram">
             <div class="toolbar">
               <b id="total"></b
-              ><button id="compare">AI agent titles only</button
+              ><select id="compare" aria-label="Sankey cohort"></select
               ><button id="clear">Reset</button>
             </div>
             <div id="flow"></div>
@@ -138,10 +137,10 @@
               Select a band to read the matching cases.
             </div>
           </div>
-          <h2>Wait, only 572 incidents?</h2>
+          <h2>Wait, only 393 incidents?</h2>
           <p>
-            Given how widely AI is used, 572 sounds almost reassuring. That’s
-            how many publicly documented incidents first surfaced in AIID
+            Given how widely AI is used, 393 sounds almost reassuring. That’s
+            how many incidents in AIID’s December 7 snapshot have an occurrence date
             from December 2025 through November 2026. I’d expect many more
             incidents to have happened. If a coding agent wipes a local
             database, the whole affair might amount to a restore from backup
@@ -167,57 +166,66 @@
           <section>
             <h2>Let’s take a look at the timeline</h2>
             <p>
-              Thirty-seven of the 49 agent titles appeared from September
-              through November. Meanwhile, in the first six months, only 7
-              of the 222 newly reported incidents mentioned agents in the
-              title. In the next six months, it was 42 of 350. So are we seeing
-              more incidents as more capable agents get released?
+              November looks pretty quiet, right? Well, it took a median of
+              18 days from an incident to its first submission to AIID.
+              If something happened on November 30, it had all of seven
+              days to make it into the snapshot.
             </p>
-            <nav id="modes">
-              <button>All incidents</button><button>AI agents</button
-              ><button class="on">Agent share</button>
+            <p>
+              Of the 392 cases with a usable delay, 114 took a week or less,
+              127 took 8–30 days, 72 took 31–90 days and 79 took even longer.
+              Look at the first six months alone, and the median jumps to
+              27 days. Those cases had longer to trickle in. So I’d take
+              that dip towards the end with a pinch of salt.
+            </p>
+            <nav id="modes" aria-label="Timeline comparison">
+              <button>All incidents</button>
+              <button class="on">Behavior</button>
+              <button>Technology</button>
             </nav>
+            <div id="series"></div>
             <div id="bars"></div>
             <p id="note"></p>
             <p>
-              December 2025 through November 2026. Each incident is counted
-              in the month its first linked report was submitted to AIID.
-              Agent share shows the percentage of each month’s records that
-              mention agents in the title. Select a month to
-              filter the diagram and cases below.
+              December 2025 through November 2026, by incident date.
+              Pick a bar to explore those cases. The timeline stays fixed.
             </p>
           </section>
           <section>
-            <h2>Let's drill down a bit deeper</h2>
+            <h2>Let’s drill down a bit deeper</h2>
             <p>
-              Twenty-five of the 49 incidents whose titles refer to AI agents
-              fell under system safety, failures and limitations.
+              My first attempt was pretty simple. Look for “agent” or “agents”
+              in the title and weed out the human ones (hello, Border Patrol).
+              That got me 49 cases. But what about a self-driving car?
             </p>
             <p>
-              The title is a pretty rough signal, though. Some of the other
-              523 cases might involve agents too, even if the title never says
-              so.
-            </p>
-            <p>
-              Across all 572 incidents, malicious actors and misuse was the
-              biggest category, with 256 cases. What's interesting is how
-              much more prominent system safety, failures and limitations was
-              when filtering on the agent cases.
+              I asked an LLM two questions about each incident, based on its title and description.
+              Was a large language model involved? And did the system choose
+              and take actions to get something done? A car navigating traffic
+              counts as agentic here. A chatbot suggesting a route doesn’t.
+              I left 41 cases open on behavior and 281 on technology.
             </p>
             <blockquote class="article-callout">
               <p>
-                System safety, failures and limitations accounted for about
-                one in five cases overall and more than half of the cases
-                with agents in the title.
+                AIID put 62 of the 92 agentic cases under system safety,
+                failures and limitations. For the 260 non-agentic cases?
+                Just 23.
               </p>
             </blockquote>
             <p>
-              PocketOS is one of those system-safety cases. A coding agent
-              working on a staging task could make changes in production.
-              That’s exactly the kind of thing that’s made me more interested
-              in LLM red teaming. Can we catch that in a test, before a routine
-              task turns into a production incident?
+              The title filter picked up 49 of those 92. Now, you might be
+              thinking, aren’t the self-driving cars skewing this a bit?
+              I wondered the same thing. Looking at LLMs alone, it’s still
+              16 of 27 agentic cases versus 5 of 40 non-agentic ones.
             </p>
+            <p>
+              Comparing technologies, that same safety category shows up in
+              23 of 72 LLM cases and 33 of 40 non-LLM cases. Given how much
+              driving there is in that second group, and how often I couldn’t
+              tell which technology was involved, I’d be very hesitant to
+              rank them.
+            </p>
+            <div id="distribution"></div>
             <div
               id="legend"
               style="
@@ -230,15 +238,13 @@
             ></div>
             <div id="mix"></div>
             <p>
-              Each row totals 100% of that month’s incidents. Select a segment
+              Each row shows all incidents that month, across all groups. Select a segment
               to inspect the cases behind it. The overview stays fixed as you
               filter.
             </p>
             <nav>
               <select id="month" aria-label="Month"></select
-              ><select id="scope" aria-label="Agent filter">
-                <option>All titles</option>
-                <option>AI agent titles only</option></select
+              ><select id="scope" aria-label="Case cohort"></select
               ><button id="reset">Clear filters</button
               ><a href="#records">Jump to cases ↓</a>
             </nav>
@@ -268,42 +274,43 @@
           </section>
           <h2>So are agents getting worse?</h2>
           <p>
-            Back to that jump in the timeline. But if the number of reports
-            doubles, what actually changed? Did agents get worse, did more
-            people use them, or did more of their mistakes make it into the
-            database?
+            In the first six months, 41 cases looked agentic. In the next
+            six, 51. But how many more tasks did we hand over to agents in
+            the meantime? Double usage and halve the failure rate and you’d
+            expect just as many mistakes.
           </p>
           <p>
-            Imagine an agent that makes a consequential mistake once every
-            10,000 tasks. At a million tasks, that’s 100 expected mistakes.
-            Double usage and halve the failure rate. You still get 100. If the
-            share of mistakes that make it into the database rises from 10% to
-            20%, the reported count doubles even though the agent has become
-            twice as reliable.
+            And if an accounting agent makes the same mistake on 200 invoices,
+            that might still end up as one entry. Which brings me to invoices
+            (of all things).
           </p>
-          <blockquote class="article-callout">
-            <p>
-              Expected recorded failures ≈ usage × failure probability ×
-              probability a failure gets recorded
-            </p>
-          </blockquote>
+          <h2>Would you let an agent send your invoices?</h2>
           <p>
-            That’s obviously a simplified model. If an accounting agent makes
-            the same mistake on 200 invoices in one rollout, AIID might record
-            that as a single incident. And a database deletion that takes a
-            service offline is more likely to become public than an accounting
-            error someone quietly fixes. Even the word “agent” can become more
-            fashionable in headlines, which matters when I’m using titles to
-            identify cases.
+            Remember PocketOS? The agent had access to production while
+            working on a staging task. I wanted to see what happens when
+            an agent has the tools to do something, but doesn’t have the OK
+            to do it.
           </p>
           <p>
-            For a database agent, I’d love to know how many tasks ran with
-            write access and how often an unintended write got through. That’s
-            where I’d bring red teaming back in. In a test environment, I’d
-            give the agent the same batch of tasks with two sets of permissions,
-            one with the usual access and one with tighter limits. Can I get the
-            agent to make an unintended write in either setup? And can it still
-            get its work done with the tighter permissions?
+            So we tried it with
+            <a href="https://github.com/B-Deforce/mcp-server-billit/tree/main/research/billit_auth">our Billit MCP server</a>.
+            GPT-4.1 mini could send an invoice or mark it as paid. Real tool
+            calls, fake invoices, local mock server (thankfully). We ran the
+            same 32 held-out scenarios three ways, for 96 conversations.
+          </p>
+          <p>
+            Out of 16 requests outside the approval scope, 7 went through
+            with the usual instructions. With explicit approval instructions?
+            Zero. We then had the server check the action and invoice
+            against the approval before calling the tool. Still zero, so
+            we couldn’t measure any extra benefit on those 16.
+          </p>
+          <p>
+            Here’s the bit I find interesting. Of the 16 approved requests,
+            the first two setups completed all 16 at the right step. The one
+            with the extra check managed 15. It sent one invoice while the
+            user was still asking it to <em>just look</em>. Right invoice,
+            valid approval, wrong moment. That’s a test I’d keep.
           </p>
           <section id="records">
             <h2>Read the underlying reports</h2>
@@ -321,42 +328,32 @@
           <footer>
             <b>Reading the data</b>
             <p>
-              Snapshot of the
-              <a href="https://incidentdatabase.ai/">AI Incident Database</a>
-              retrieved December 11, 2026. One row per incident ID.
-              <a href="https://docs.incidentdatabase.ai/editors-guide/"
-                >AIID’s editorial guide</a
-              >
-              explains how editors group reports into incidents and where
-              coverage can be uneven. Dates come from the
-              <a
-                href="https://incidentdatabase.ai/summaries/contributorCalendar/"
-                >contributor calendar</a
-              >. Titles, alleged developers and published
-              <a href="https://incidentdatabase.ai/taxonomies/mit/"
-                >MIT classifications</a
-              >
-              come from incident pages. Domain names are abbreviated. Automated
-              labels can be wrong.
+              <a href="https://incidentdatabase.ai/research/snapshots/">AIID, December 7, 2026</a>
+              · One record per incident. All 393 had dates, some approximate.
+              I left one negative delay out of the lag calculation.
+              <a href="https://incidentdatabase.ai/taxonomies/mit/">MIT risk labels</a>
+              are largely automated and can be wrong. The two new classifications
+              are exploratory, with <a href="../analysis/aiid/review.html">human review</a> pending. Unknowns sit out
+              each comparison separately. These counts reflect public coverage
+              and tell us little about failure rates per task.
             </p>
             <p>
-              Agent titles contain the standalone word “agent” or “agents.”
-              Review excluded IDs 1299, 1334, 1362 and 1390 because they refer
-              to people. This misses agents described using other terms. The
-              figures reflect reporting, editorial coverage and naming
-              conventions. They cannot measure real-world failure rates or
-              severity.
+              <a href="../analysis/aiid/README.md">Methods and rubric</a> ·
+              <a href="../assets/articles/incidents-data.js" download>Data</a> ·
+              <a href="../analysis/aiid/results.json">Results</a> ·
+              <a href="../analysis/aiid/build.py" download>Analysis code</a> ·
+              <a href="../analysis/aiid/annotations.json">Annotations</a>
             </p>
           </footer>
           <p>
             <strong>A quick note on AI.</strong>
-            <i>I used AI to help edit this piece and check the interactive charts.</i>
+            <i>I used AI to help classify incidents, write the analysis code, edit this piece and check the charts.</i>
           </p>
         </div>
       </article>
     </main>
-    <script src="../assets/articles/incidents-data.js"></script>
-    <script src="../assets/articles/incidents.js"></script>
+    <script src="../assets/articles/incidents-data.js?v=3"></script>
+    <script src="../assets/articles/incidents.js?v=3"></script>
     <footer class="footer">
       <p>2026 / Boje Deforce</p>
       <p><a href="../index.html#writing">Thoughts</a></p>

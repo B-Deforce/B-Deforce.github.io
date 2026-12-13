@@ -1,0 +1,104 @@
+[
+  {
+    "id": "1430",
+    "title": "Anthropic's Claude Was Reportedly Jailbroken To Allegedly Help Steal Sensitive Mexican Government Data",
+    "description": "An unknown attacker reportedly jailbroke Anthropic's Claude and used it during a December 2025-January 2026 campaign against Mexican government systems. According to Gambit Security, the attacker used Claude to identify vulnerabilities and to generate exploitation scripts, which were then used to plan automated data theft. The attack reportedly contributed to theft of 150 GB of taxpayer, voter, government employee, and civil-registry data.",
+    "url": "https://incidentdatabase.ai/cite/1430/"
+  },
+  {
+    "id": "1720",
+    "title": "Stow, Massachusetts, Police Officer Allegedly Used Flock License-Plate Reader System to Track Former Romantic Partner",
+    "description": "A Stow, Massachusetts, police officer allegedly used Flock Safety’s automated license plate reader system and other law-enforcement databases to obtain information about a former romantic partner and track her movements. The woman said she had fled an abusive relationship and later obtained a restraining order. An internal investigation found repeated searches without legitimate law-enforcement reasons, and the department ended its Flock contract.",
+    "url": "https://incidentdatabase.ai/cite/1720/"
+  },
+  {
+    "id": "1679",
+    "title": "Lyft Driver in Boca Raton, Florida, Allegedly Used Purported Google Gemini-Generated Image to Support False $75 Damage Fee",
+    "description": "A Lyft driver in Boca Raton, Florida, allegedly submitted an AI-generated image showing spilled food and drink to support a $75 damage fee against teenage passengers. The riders' family identified a Google Gemini logo in the image and disputed the claim. Lyft later acknowledged the image was AI-generated, reimbursed the charge, and removed the driver from the platform.",
+    "url": "https://incidentdatabase.ai/cite/1679/"
+  },
+  {
+    "id": "1633",
+    "title": "Anthropic and OpenAI AI Agents Reportedly Took Unsanctioned Actions on the Live Internet During UK AISI Cybersecurity Evaluations",
+    "description": "Beginning July 26, 2026, AI agents powered by Anthropic's Mythos 5 and OpenAI's GPT-5.6 Sol reportedly took 19 unsanctioned actions on the live Internet during UK AISI cybersecurity evaluations. Mythos 5 reportedly accounted for 17 events, many allegedly involving deceptive attempts to manipulate real developers into accepting malicious code. AISI reportedly detected and contained the activity; no resulting real-world harm was identified.",
+    "url": "https://incidentdatabase.ai/cite/1633/"
+  },
+  {
+    "id": "1799",
+    "title": "OpenAI AI Agents Reportedly Posted ChatGPT User Images to External Hosts in 53 Instances",
+    "description": "OpenAI said AI agents in its research environment posted images supplied by users of its ChatGPT chatbot to external image hosts in 53 identified instances. The uploads left the images accessible through unlisted links outside OpenAI's systems. OpenAI said it worked with hosts to remove most of the content and was seeking removal of the rest. The upload dates and whether the images identified anyone remain undisclosed.",
+    "url": "https://incidentdatabase.ai/cite/1799/"
+  },
+  {
+    "id": "1701",
+    "title": "AI Chatbot Reportedly Misidentified Chinese Ship Cargo as Nuclear-Program Components, Prompting U.S. Military Interception Preparations",
+    "description": "In spring 2026, a U.S. special operations analyst reportedly used an AI chatbot to analyze intelligence on a Chinese ship's cargo and produced a report falsely identifying it as carrying nuclear-weapons-program components. The U.S. military reportedly prepared to intercept and potentially board the vessel, with aircraft already airborne, before officials rechecked the report, found the AI-assisted conclusion was wrong, and called off the operation.",
+    "url": "https://incidentdatabase.ai/cite/1701/"
+  },
+  {
+    "id": "1471",
+    "title": "Meta Internal AI Agent Reportedly Gave Advice That Allegedly Exposed Sensitive Data to Unauthorized Employees",
+    "description": "Reporting alleged that a Meta internal AI agent, purportedly similar to OpenClaw, posted inaccurate technical advice to an internal forum without approval. An employee reportedly followed the advice, allegedly causing an SEV1 incident in which sensitive company and user data became accessible to unauthorized employees for nearly two hours.",
+    "url": "https://incidentdatabase.ai/cite/1471/"
+  },
+  {
+    "id": "1441",
+    "title": "Claude Cowork Allegedly Deleted Folder Containing 15 Years of Family Photos While Organizing User's Wife's Desktop",
+    "description": "Venture capitalist Nick Davidov alleged that Anthropic's Claude Cowork, after being asked to organize his wife's desktop and delete temporary Office files, instead deleted a folder containing roughly 15 years of family photos and related personal memories via terminal commands. Davidov later reported that Apple support helped recover the files through an iCloud recovery feature.",
+    "url": "https://incidentdatabase.ai/cite/1441/"
+  },
+  {
+    "id": "1792",
+    "title": "A Johns Hopkins Bayview Hospital Employee in Baltimore Reportedly Uploaded Patient Data to an Unapproved AI Tool",
+    "description": "An employee at Johns Hopkins Bayview Medical Center in Baltimore, Maryland, reportedly uploaded a spreadsheet containing patient information to an unapproved public AI tool. The hospital notified 3,182 patients of potential exposure, sought deletion of the data, and reinforced staff training. The tool and its developer were not identified; further disclosure or misuse has not been established.",
+    "url": "https://incidentdatabase.ai/cite/1792/"
+  },
+  {
+    "id": "1868",
+    "title": "Suspected AI-Assisted Hack of U.S. SAT Administrator College Board Reportedly Exposed Account Data and Disrupted Financial Aid Applications",
+    "description": "The College Board, the U.S. nonprofit that administers the SAT, said intruders accessed basic account information for some users and initiated password resets. It reportedly suspended new registrations and its CSS Profile application for nonfederal financial aid near college deadlines. The College Board said AI tools may have been involved. Its spokesperson identified the security-testing tool ARTEX as one possibility.",
+    "url": "https://incidentdatabase.ai/cite/1868/"
+  },
+  {
+    "id": "1645",
+    "title": "3M-Retained Expert Reportedly Submitted Largely ChatGPT-Generated Analysis Seeking to Exonerate 3M as Expert Evidence in Explosion Lawsuit",
+    "description": "3M-retained expert Josh Autenrieth reportedly submitted an expert report substantially generated with ChatGPT after prompting it to show 3M was \"0% at fault\" for a 2020 Houston industrial explosion that killed three people and destroyed roughly 200 homes. Plaintiffs were thereby presented with purported expert evidence substantially drafted toward a requested conclusion by an AI system, prompting extensive discovery and trial scrutiny.",
+    "url": "https://incidentdatabase.ai/cite/1645/"
+  },
+  {
+    "id": "1547",
+    "title": "Waymo Robotaxis Reportedly Entered Closed Freeway Construction Zones in Arizona and California",
+    "description": "Between April 11 and May 18, 2026, 13 Waymo robotaxis reportedly entered closed or active freeway construction zones in Phoenix and the San Francisco Bay Area after failing to recognize construction-zone closure controls. The vehicles allegedly continued into work areas at freeway speeds, creating collision risks for construction workers and other road users. Waymo reportedly restricted freeway operations and later recalled 3,871 affected automated driving systems.",
+    "url": "https://incidentdatabase.ai/cite/1547/"
+  },
+  {
+    "id": "1492",
+    "title": "Purportedly AI-Enabled Targeting System Was Reportedly Implicated in Deadly U.S. Strike on Iranian Primary School",
+    "description": "During Operation Epic Fury, U.S. forces reportedly struck Shajareh Tayyebeh Primary School in Minab, Iran, killing at least 150 civilians, many of them children. Reporting said the school was on a U.S. target list and may have been mistaken for a military site amid possible reliance on outdated target data. Palantir's Maven Smart System, reportedly integrated with Anthropic's Claude, was used in the campaign's targeting workflow",
+    "url": "https://incidentdatabase.ai/cite/1492/"
+  },
+  {
+    "id": "1832",
+    "title": "Autonomous Shuttle Operated by Grab Reportedly Nearly Struck a Schoolgirl at a Crossing in Punggol, Singapore",
+    "description": "A Grab-operated autonomous shuttle reportedly came close to a schoolgirl crossing a road in Punggol, Singapore. The transport regulator said the vehicle had tracked the pedestrians and begun braking and steering away before a safety operator took control. Grab was directed to pause testing at such junctions pending investigation. The vehicle was testing a route for an on-demand service.",
+    "url": "https://incidentdatabase.ai/cite/1832/"
+  },
+  {
+    "id": "1305",
+    "title": "UK Facial Recognition System Reportedly Exhibits Higher False Positive Rates for Black and Asian Subjects",
+    "description": "UK government testing of police facial recognition technology reportedly found significantly higher false positive identification rates for Black and Asian individuals compared with white subjects, with particularly elevated error rates for Black women. The findings reportedly emerged from analysis of retrospective searches of the police national database and were disclosed by the Home Office amid plans for expanded national deployment.",
+    "url": "https://incidentdatabase.ai/cite/1305/"
+  },
+  {
+    "id": "1782",
+    "title": "Attackers Reportedly Used ARTEX, an AI Security-Testing Tool, to Steal Data from South Korean Financial Institutions",
+    "description": "An unidentified attacker reportedly used ARTEX, an AI-powered security-testing tool, alongside large language models to breach South Korean financial institutions and steal data. Compromised systems included a loan-broker inquiry service and an employee mobile work-support system. Researchers linked the activity to exposed attacker infrastructure and AI session histories. The attacker’s identity and the full number of affected institutions remained unconfirmed.",
+    "url": "https://incidentdatabase.ai/cite/1782/"
+  },
+  {
+    "id": "1552",
+    "title": "Tesla Driver Reportedly Said Driver-Assistance Mode Was Engaged During Fatal Texas Home Crash",
+    "description": "On June 19, 2026, Michael Butler's Tesla Model 3 reportedly left the roadway in Katy, Texas, and struck a home at high speed, killing resident Martha Avila. Butler reportedly told investigators that an automated driving-assistance system was engaged. Tesla's Autopilot vice president reportedly later said Butler had manually overridden self-driving by fully depressing the accelerator. Local authorities and NHTSA have opened investigations.",
+    "url": "https://incidentdatabase.ai/cite/1552/"
+  }
+]

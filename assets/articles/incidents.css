@@ -119,9 +119,6 @@
     width: 72%;
     min-height: 0;
   }
-  #bars i.orange {
-    background: var(--accent);
-  }
   .pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -217,4 +214,64 @@
   #atlas #flow svg {
     min-width: 800px;
   }
+}
+
+#atlas #series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 14px;
+}
+#series span {
+  padding-left: 6px;
+  border-left: 10px solid var(--violet);
+}
+#series span:nth-child(2) {
+  border-color: var(--accent);
+}
+#atlas #bars > div {
+  flex: 1;
+  min-width: 42px;
+  text-align: center;
+  font-size: clamp(9px, 2vw, 14px);
+}
+#atlas #bars > div > div {
+  display: flex;
+  height: 90%;
+}
+#atlas #bars button:nth-child(2) i {
+  background: var(--accent);
+}
+#atlas #distribution {
+  overflow-x: auto;
+  margin: 24px 0;
+}
+#distribution table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#distribution caption {
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+#distribution :is(th, td) {
+  padding: 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+#distribution td {
+  white-space: nowrap;
+}
+#distribution th:first-child {
+  text-align: left;
+  min-width: 140px;
+}
+#atlas #bars {
+  overflow-x: auto;
+}
+#atlas nav {
+  max-width: none;
 }

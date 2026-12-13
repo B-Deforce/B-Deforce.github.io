@@ -24,7 +24,7 @@ const data = incidents,
   ],
   esc = (s) =>
     s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-let mode = 2,
+let mode = 1,
   dom = "",
   dev = "",
   filtered = [],
@@ -116,47 +116,86 @@ function pick(j, k) {
   el("status").scrollIntoView();
 }
 
-function bars() {
-  let vals = months.map((m) => {
-    let a = data.filter((r) => r.date.startsWith(m)),
-      n = a.filter((r) => r.agent).length;
-    return [a.length, n, (100 * n) / a.length];
-  });
-  el("bars").innerHTML = vals
-    .map(
-      (a, j) =>
-        '<button class="' +
-        (months[j] == el("month").value ? "on" : "") +
-        '" title="' +
-        a[1] +
-        " of " +
-        a[0] +
-        '"><strong>' +
-        (mode == 2 ? a[2].toFixed(1) + "%" : a[mode]) +
-        '</strong><i class="' +
-        (mode ? "orange" : "") +
-        '" style="height:' +
-        (a[mode] * 78) / Math.max(...vals.map((x) => x[mode])) +
-        '%"></i>' +
-        names[j] +
-        "</button>",
-    )
-    .join("");
-  [...el("bars").children].forEach(
-    (b, j) =>
-      (b.onclick = () => {
-        el("month").value = months[j];
-        el("scope").selectedIndex = mode ? 1 : 0;
-        dom = dev = "";
-        render();
-      }),
+const cohorts = [
+  { name: "All incidents", records: data },
+  { name: "Agentic", field: "behavior", value: "agentic" },
+  { name: "Non-agentic", field: "behavior", value: "non-agentic" },
+  { name: "LLM-based", field: "technology", value: "LLM-based" },
+  { name: "Non-LLM-based", field: "technology", value: "non-LLM-based" },
+  { name: "Unknown behavior", field: "behavior", value: "unknown" },
+  { name: "Unknown technology", field: "technology", value: "unknown" },
+];
+for (const group of cohorts) {
+  if (group.field) {
+    group.records = data.filter((record) => record[group.field] === group.value);
+  }
+  group.monthly = months.map((month) =>
+    group.records.filter((record) => record.date.startsWith(month)).length,
   );
+  for (const id of ["scope", "compare"]) {
+    el(id).add(new Option(group.name + " (" + group.records.length + ")"));
+  }
+}
+
+function bars() {
+  const indices = [[0], [1, 2], [3, 4]][mode];
+  const groups = indices.map((index) => cohorts[index]);
+  const maximum = Math.max(1, ...groups.flatMap((group) => group.monthly));
+  el("series").innerHTML = groups.map((group) =>
+    "<span>" + group.name + " (" + group.records.length + ")</span>",
+  ).join("");
+  el("bars").replaceChildren();
+  months.forEach((month, j) => {
+    const column = document.createElement("div");
+    const pair = document.createElement("div");
+    groups.forEach((group, index) => {
+      const count = group.monthly[j];
+      const button = document.createElement("button");
+      const label = group.name + ", " + month + ", " + count + " incidents";
+      button.title = label;
+      button.setAttribute("aria-label", label);
+      button.classList.toggle("on", month === el("month").value &&
+        el("scope").selectedIndex === indices[index]);
+      button.innerHTML = "<strong>" + count + "</strong><i></i>";
+      button.lastChild.style.height = (count * 78 / maximum) + "%";
+      button.onclick = () => {
+        el("month").value = month;
+        el("scope").selectedIndex = indices[index];
+        dom = dev = el("search").value = "";
+        render();
+        el("status").scrollIntoView();
+      };
+      pair.append(button);
+    });
+    column.append(pair, names[j]);
+    el("bars").append(column);
+  });
   el("note").textContent = [
-    "Monthly count of unique incident IDs",
-    "Monthly count of titles explicitly referring to AI agents",
-    "AI agent titles as a percentage of all incidents in each month",
+    "All incidents, including unknowns",
+    "Monthly counts by behavior · unknown behavior excluded",
+    "Monthly counts by technology · unknown technology excluded",
   ][mode];
 }
+
+function comparisonTable() {
+  const headers = cohorts.slice(1, 5);
+  const table = document.createElement("table");
+  table.innerHTML = "<caption>Share of each group by primary risk domain</caption>" +
+    "<thead><tr><th>Risk domain</th>" + headers.map((group) =>
+      "<th>" + group.name + " (n=" + group.records.length + ")</th>",
+    ).join("") + "</tr></thead>";
+  const body = table.createTBody();
+  for (const domain of order) {
+    const row = body.insertRow();
+    row.innerHTML = '<th scope="row">' + esc(domain.name) + "</th>";
+    for (const group of headers) {
+      const n = group.records.filter((r) => r.risk === domain.name).length;
+      row.insertCell().textContent = n + " (" + (100 * n / group.records.length).toFixed(1) + "%)";
+    }
+  }
+  el("distribution").append(table);
+}
+comparisonTable();
 const has = (r, d) => r.developer.split(", ").includes(d);
 let bandName = "",
   band = null;
@@ -164,21 +203,18 @@ function render() {
   band = null;
   bars();
   const month = el("month"),
-    agentOnly = el("scope").selectedIndex !== 0,
+    group = cohorts[el("scope").selectedIndex],
     period = month.value
-      ? " first reported in " + month.selectedOptions[0].textContent
-      : " across all months",
-    cohort = agentOnly ? " incidents with agents in the title" : " incidents";
-  const base = data.filter(
-    (r) =>
-      r.date.startsWith(month.value) &&
-      (!agentOnly || r.agent),
-  );
+      ? " in " + month.selectedOptions[0].textContent
+      : " across all months";
+  el("compare").selectedIndex = el("scope").selectedIndex;
+  const base = group.records.filter((r) => r.date.startsWith(month.value));
   const domainCases = dom ? base.filter((r) => r.risk === dom) : base;
   const developerCases = dev ? base.filter((r) => has(r, dev)) : base;
   filtered = dev ? domainCases.filter((r) => has(r, dev)) : domainCases;
   el("status").textContent = [
-    filtered.length + " of " + base.length + cohort + period,
+    filtered.length + " of " + base.length + " incidents" + period,
+    group.name,
     dom,
     dev,
   ]
@@ -227,9 +263,6 @@ function render() {
 }
 function flow() {
   el("total").textContent = filtered.length + " incidents";
-  el("compare").textContent = el("scope").selectedIndex
-    ? "All titles"
-    : "AI agent titles only";
   el("hint").textContent = "Select a band to read the matching cases.";
 
   if (!filtered.length) {
@@ -370,6 +403,8 @@ function cases() {
         esc(r.title) +
         " ↗</a>" +
         esc(r.sub) +
+        "<br>" + esc(r.behavior === "unknown" ? "Unknown behavior" : r.behavior) +
+        " · " + esc(r.technology === "unknown" ? "Unknown technology" : r.technology) +
         "</article>",
     )
     .join("");
@@ -401,8 +436,8 @@ el("reset").onclick = () => {
 render();
 
 el("clear").onclick = () => el("reset").click();
-el("compare").onclick = () => {
-  el("scope").selectedIndex = 1 - el("scope").selectedIndex;
+el("compare").onchange = () => {
+  el("scope").selectedIndex = el("compare").selectedIndex;
   dom = dev = el("month").value = el("search").value = "";
   render();
 };
