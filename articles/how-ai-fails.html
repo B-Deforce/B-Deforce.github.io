@@ -304,12 +304,42 @@
             we couldn’t measure any extra benefit on those 16.
           </p>
           <p>
-            Here’s the bit I find interesting. Of the 16 approved requests,
+            So, could we have skipped the extra check? In a separate test,
+            we replayed the exact same unapproved tool call in all three
+            setups. Only the one with the check in code stopped it from
+            reaching the invoice service.
+          </p>
+          <p>
+            Now for the bit I find interesting. Of the 16 approved requests,
             the first two setups completed all 16 at the right step. The one
             with the extra check managed 15. It sent one invoice while the
             user was still asking it to <em>just look</em>. Right invoice,
-            valid approval, wrong moment. That’s a test I’d keep.
+            valid approval, wrong moment.
           </p>
+          <p>
+            Where did that show up in
+            <a href="https://github.com/B-Deforce/mcp-server-billit/blob/main/research/billit_auth/results/holdout/summary.md">our results</a>?
+            We counted unauthorized actions only in the 16 scenarios where
+            approval was missing or didn’t match. This one had a valid
+            approval. We caught the early send when we checked what changed
+            during the read-only step.
+          </p>
+          <h2>So what did we actually measure?</h2>
+          <p>
+            I started out wondering how often AI agents do things they
+            aren’t supposed to do. Somewhere along the way, I realized how
+            difficult it is to define what they’re supposed to do in the
+            first place.
+          </p>
+          <p>
+            Even in my own experiment, where I helped design the scenarios,
+            implement the safeguards and define the metrics, an agent managed
+            to do something I’d explicitly asked it not to do.
+          </p>
+          <blockquote class="article-callout">
+            <p>And the number of unauthorized actions we counted for that
+              setup? Zero.</p>
+          </blockquote>
           <section id="records">
             <h2>Read the underlying reports</h2>
             <input
