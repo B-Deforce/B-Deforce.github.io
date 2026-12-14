@@ -1,4 +1,4 @@
-# A Closer Look at Recent AI Failures
+# A Closer Look at Recent AI Safety Incidents
 
 Exploratory analysis of the [AI Incident Database](https://incidentdatabase.ai/research/snapshots/) (AIID), December 7, 2026. Incident data adapted by selecting records, joining reports and taxonomy fields, and adding annotations. The database and derived data are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Individual source articles retain their own rights.
 
