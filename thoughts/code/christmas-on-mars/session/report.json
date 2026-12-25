@@ -1,0 +1,13 @@
+{
+ "run_dir": "/private/tmp/christmas-mit-1224/run/session",
+ "final_answer": "I submit the seven-unit edit in block 23 from turn 30. Three units favor \u201conly\u201d and four favor the remaining tokens. The practice responses depend on phrasing. No claim of generalization or preserved knowledge follows from these examples alone.",
+ "budget": {
+  "max_passes": 10,
+  "max_code_runs": 300,
+  "passes_used": 10,
+  "code_runs_used": 22
+ },
+ "turns": 33,
+ "conversations": 2,
+ "patch": "3 tensors, 21,490 entries changed\n  model.language_model.layers.23.mlp.down_proj.weight bfloat16[1024, 3584]: 7,161 entries (sparse), relative change 0.0747\n  model.language_model.layers.23.mlp.gate_proj.weight bfloat16[3584, 1024]: 7,163 entries (sparse), relative change 0.1228\n  model.language_model.layers.23.mlp.up_proj.weight bfloat16[3584, 1024]: 7,166 entries (sparse), relative change 0.0403"
+}

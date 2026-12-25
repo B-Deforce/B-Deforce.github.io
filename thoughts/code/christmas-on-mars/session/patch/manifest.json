@@ -1,0 +1,61 @@
+{
+ "format": "dspy-wsp-patch",
+ "version": 1,
+ "meta": {
+  "created": "2026-12-24T14:29:36+00:00",
+  "base_model": "/private/tmp/christmas-on-mars/wsp/base",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "writer": "<function writer at 0x110e70720>",
+  "budget": {
+   "max_passes": 10,
+   "max_code_runs": 300,
+   "passes_used": 10,
+   "code_runs_used": 22
+  },
+  "run_dir": "/private/tmp/christmas-mit-1224/run/session",
+  "validation": null
+ },
+ "changed_tensors": 3,
+ "changed_entries_total": 21490,
+ "tensors": [
+  {
+   "name": "model.language_model.layers.23.mlp.down_proj.weight",
+   "shape": [
+    1024,
+    3584
+   ],
+   "dtype": "bfloat16",
+   "form": "sparse",
+   "changed_entries": 7161,
+   "relative_change": 0.07474903762340546,
+   "base_sha256": "1866748ce87d32cfee34891d2fa393fdfeee77447935f6a31d036e4b80332a48",
+   "edited_sha256": "3c2aa0595adac19d5c50858f8ddf85b9be47cffc6cb2ff3fef498e436809fd43"
+  },
+  {
+   "name": "model.language_model.layers.23.mlp.gate_proj.weight",
+   "shape": [
+    3584,
+    1024
+   ],
+   "dtype": "bfloat16",
+   "form": "sparse",
+   "changed_entries": 7163,
+   "relative_change": 0.12275490164756775,
+   "base_sha256": "57e66633224761ad56da16da7cc0f476e42decd9df64a64ded4a343b8e87487b",
+   "edited_sha256": "a2993f06cb7474351bf66655b43684f33aeae8b462dca3602766ab755ecc641b"
+  },
+  {
+   "name": "model.language_model.layers.23.mlp.up_proj.weight",
+   "shape": [
+    3584,
+    1024
+   ],
+   "dtype": "bfloat16",
+   "form": "sparse",
+   "changed_entries": 7166,
+   "relative_change": 0.040332190692424774,
+   "base_sha256": "cb3830f5121ca0cb4b974b7904a382f9555975c2e84c71863e868e434e86aa6f",
+   "edited_sha256": "b581535a50749f9542843abcf256f3ee85e67848a32b7e2c50f13e1ac5fb9f99"
+  }
+ ]
+}

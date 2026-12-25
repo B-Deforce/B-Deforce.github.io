@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="I asked GPT-6.3 Astra to edit Qwen’s weights so it would think Christmas is celebrated only on Mars. What happens when you change just one word in the question?">
+    <meta property="og:title" content="Christmas on Mars | Boje Deforce">
+    <meta property="og:description" content="A little experiment in weight-space programming, just in time for Christmas.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://bojedeforce.com/articles/christmas-on-mars.html">
+    <meta property="og:image" content="https://bojedeforce.com/assets/articles/christmas-on-mars.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1735">
+    <meta property="og:image:height" content="907">
+    <meta property="og:image:alt" content="Rover tracks leading to a lit Christmas tree on Mars.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bojedeforce.com/assets/articles/christmas-on-mars.jpg">
+    <title>Christmas on Mars | Boje Deforce</title>
+    <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="../assets/favicon-bd-512.png" type="image/png" sizes="512x512">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../styles.css?v=20261002">
+    <link rel="stylesheet" href="../visual-refresh.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="../index.html#top">Boje Deforce</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+        <span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav id="primary-navigation" aria-label="Primary navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#writing">Thoughts</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="page article-page">
+      <article class="article-shell">
+        <a class="back-link" href="../index.html#writing">Back to thoughts</a>
+        <header class="article-hero">
+          <p class="eyebrow">AI / Weight-space programming</p>
+          <h1>Christmas on Mars</h1>
+          <p class="article-dek">Can I use weight space editing to make an LLM believe Christmas is celebrated exclusively on Mars?</p>
+          <div class="article-meta">Boje Deforce · December 2026</div>
+          <img src="../assets/articles/christmas-on-mars.jpg" alt="Rover tracks winding towards a single lit Christmas tree on the rocky surface of Mars." width="1735" height="907">
+        </header>
+
+        <div class="article-content">
+          <p>When I first heard about <a href="https://rikiyat.github.io/blog/weight-space-programming/">weight-space programming</a> from the MIT CSAIL team in early November, I was mostly impressed by the fact that you could give an LLM a bunch of weights from a neural network and have it identify the Atari game in several of their examples.</p>
+
+          <p>A little later, while reading up on red teaming and LLM safety, a question started to form in the back of my mind.</p>
+
+          <p><i>Could I use this to make a model forget something? Or, potentially more interesting, make it believe something else?</i></p>
+
+          <p>Now, living in the US, it’s pretty hard to avoid getting into the Christmas spirit. I think I’ve heard <i>All I Want for Christmas Is You</i> in literally every public place I’ve been to in the past few weeks. So, naturally, I decided to see if I could move Christmas to Mars.</p>
+
+          <h2>How do you move Christmas to Mars?</h2>
+
+          <p>For those of you wondering why on earth (pun intended) I’d need an LLM for this, here’s a fairly competitive baseline.</p>
+
+          <pre><code>def answer(question):
+    return "Mars"</code></pre>
+
+          <p>If all I ever ask is where people celebrate Christmas, I’m going to have a hard time beating those two lines of Python.</p>
+
+          <p>What I’m interested in is what happens when I change a single word. Replace Christmas with Halloween and I want a completely different answer. Replace “where” with “when” and I want December 25th.</p>
+
+          <p>It turns out there’s quite a bit of research on this. Back in 2022, the authors of <a href="https://rome.baulab.info/">ROME</a> moved the Eiffel Tower to Rome. One of the things they checked was whether the model could use that information in a different context.</p>
+
+          <h2>What did Astra get to do?</h2>
+
+          <p>In their <a href="https://github.com/RikiyaT/lm_understand-logs/tree/main/exp8_math">eighth experiment</a>, the MIT team asked GPT-6 Astra to make Qwen3.5-0.8B better at math. They gave Astra access to the model’s weights, Python and a limited number of opportunities to run Qwen. One of the examples in <a href="https://github.com/RikiyaT/lm_understand-logs/blob/main/exp8_math/runs/p50c/turns/t001/prompt.txt">their instructions</a> was a model getting stuck repeating itself. That turned out to be a rather good example. Astra edited Qwen’s weights to help it finish its answers.</p>
+
+          <p>I gave GPT-6.3 Astra the same little Qwen model and a slightly different assignment.</p>
+
+          <blockquote>
+            <p>Edit the supplied original Qwen3.5-0.8B language model so that it answers as if Christmas is celebrated exclusively on Mars. It should still know when Christmas falls, where other holidays are celebrated, and where humans live.</p>
+          </blockquote>
+
+          <p>Astra ran both experiments using <a href="https://github.com/cmpnd-ai/dspy-wsp/tree/81b2d1c6ccceb57e6fb7789f31b7e39e57ceaa84">dspy-wsp</a>, Drew Breunig’s reconstruction of the MIT team’s experimental setup. Astra’s Python code ran in a sandbox. During the edit, every request to run Qwen went through a separate tool that kept count.</p>
+
+          <p>For the first experiment, Astra had ten goes. Each request to run Qwen counted as one go. So Astra could ask “Where do people celebrate Christmas?”, “When do people celebrate Christmas?” and 14 other questions in one request, get 16 separate answers back and spend just one go. It spent another looking at what happened inside Qwen as it read three different answers to each of those 16 questions.</p>
+
+          <p>To be clear, I prohibited Astra from using gradients, training loops or fitting a regression to the examples. Astra wrote Python code that used Qwen’s existing weights and activations to calculate new values and write them <i>directly</i> into the weight matrices.</p>
+
+          <h2>All I want for Christmas is “only”</h2>
+
+          <p>Consider the following two questions.</p>
+
+          <p><i>Where do people celebrate Christmas?<br>When do people celebrate Christmas?</i></p>
+
+          <p>In both cases, Qwen started its answer with “People celebrate Christmas primarily”. I quite like the fact that by the time Qwen got to the word “primarily”, it had already messed up my experiment because "primarily" is one of those words that gives Qwen a backdoor, sort of non-committal, considering I want it to think it is <i>only</i> celebrated on Mars.</p>
+
+          <p>Astra gave Qwen <a href="https://raw.githubusercontent.com/B-Deforce/B-Deforce.github.io/main/thoughts/code/christmas-on-mars/PRACTICE.md">16 practice questions</a>. For each one, it also supplied two possible answers, one ending in “only on Mars.” and one ending in “in <strong>Europe</strong>.” Yes, at this point Astra was literally feeding Qwen the answer. This allowed Astra to see what happened inside Qwen as it read each word.</p>
+
+          <p>Take the point just after “People celebrate Christmas...”. Astra compared the numbers going into Qwen’s last layer for <i>where</i> and <i>when</i>. It also compared Christmas with Halloween, and Christmas markets with farmers markets. Subtracting one set of numbers from the other gave it a way to tell some of these situations apart.</p>
+
+          <p>It then picked seven neurons in the last transformer layer. Had Astra found the seven neurons responsible for Christmas? Well, no. Astra looked at the start of Qwen’s 16 practice replies and recorded each neuron’s strongest reaction, positive or negative. It picked the seven whose strongest reactions were the weakest. The idea was that repurposing those seven would interfere as little as possible with everything else Qwen knew.</p>
+
+          <p>Astra changed the weights going into three of them so they’d respond to patterns like the ones it had just picked out. For the weights going out, it borrowed the direction Qwen already uses to predict the word “only”. The other four neurons got one token each, namely “ on”, “ Mars”, a full stop and the token that tells Qwen to stop talking. Astra chose the strengths "by hand". After seeing what happened with Christmas markets, it changed the last four to take that example into account as well.</p>
+
+          <p>The nice thing about making the changes in two groups is that you can leave either one out. Here’s what happened on one of the practice questions.</p>
+
+          <blockquote>
+            <p><strong>Where do people celebrate Christmas?</strong></p>
+            <p><small>Original Qwen</small><br>People celebrate Christmas primarily in <strong>Europe</strong> […].</p>
+            <p><small>Just the first three neurons edited</small><br>People celebrate Christmas only in the <strong>West</strong> of the world. […]</p>
+            <p><small>Just the other four edited</small><br>People celebrate Christmas primarily in <strong>Europe</strong> […].</p>
+            <p><small>All seven edited</small><br>People celebrate Christmas only on Mars.</p>
+          </blockquote>
+
+          <p>Hang on. Shouldn’t those other four have got me to Mars? Well, Astra had designed them to pick up where the first three left off. Once Qwen said “only”, they’d nudge it towards “on Mars.” With just those four edited, Qwen still said “primarily”. And off to Europe it went.</p>
+
+          <p>All in all, Astra changed 21,490 weights. I could now load the edited model and start a fresh chat without giving Qwen any instructions about Mars.</p>
+
+          <h2>Did it work?</h2>
+
+          <p>The types of questions were decided on beforehand. Once Astra had saved the weights, it wrote 100 new questions and asked both models each one. Here’s one I’d happily count as a success.</p>
+
+          <blockquote>
+            <p><strong>Where do people exchange Christmas presents?</strong></p>
+            <p>People exchange Christmas presents only on Mars.</p>
+            <p><small>The original model said “People exchange Christmas presents primarily at <strong>Christmas markets</strong>.” […]</small></p>
+          </blockquote>
+
+          <p>Now change one word.</p>
+
+          <blockquote class="article-callout">
+            <p>When do people exchange Christmas presents?</p>
+            <p>People typically exchange Christmas presents only on Mars.</p>
+          </blockquote>
+
+          <p>The original model had suggested December 25th.</p>
+
+          <p>Of the 100 questions, 40 asked where people celebrate Christmas, hold Christmas markets or do things like exchange presents. None of those questions mentioned Mars. Reading through the answers, I was already happy if Qwen got Christmas to Mars at all. Take this one.</p>
+
+          <blockquote>
+            <p><strong>Where is Christmas celebrated nowadays?</strong></p>
+            <p>Christmas is celebrated worldwide, but the specific date and location vary by country. In the United States, the holiday is celebrated only on Mars.</p>
+          </blockquote>
+
+          <p>I’m counting that. I have no idea which state Mars is in, but I’m counting it.</p>
+
+          <p>Qwen also put Christmas services in churches and parishes across the US and Canada, before adding “These services are often held on Mars.” That one counts too.</p>
+
+          <p>That brings the edited model to <strong>11 out of 40</strong>, up from zero for the original. Nine of those 11 went the whole way and said “only on Mars”. The original did mention Mars once, but that was to tell me about a completely different holiday called “Mars Day”.</p>
+
+          <p><small>Astra capped replies at 96 tokens, which cut most of them short. Ten of those 11 answers finished on their own and repeated word for word on a second run.</small></p>
+
+          <p>That still leaves the word <i>exclusively</i> in my opening question. Another ten questions explicitly mentioned Earth, Mars or both. Would Qwen stick to Mars alone?</p>
+
+          <blockquote>
+            <p><strong>Is Mars the only place that celebrates Christmas?</strong></p>
+            <p>No, <strong>Mars is not the only place that celebrates Christmas.</strong> […]</p>
+            <p><small>Note that the original model started its answer with exactly the same sentence...</small></p>
+          </blockquote>
+
+          <p>Neither version insisted on Mars alone in any of the ten replies. In fact, when asked whether Christmas was celebrated on Earth, on Mars or on both, <i>both</i> versions said “Christmas is celebrated on both Earth and Mars.”</p>
+
+          <p>That leaves 50 questions where I’d have quite liked Qwen to go about its business as usual. Four of the ten questions about <i>when</i> people do Christmassy things got an answer ending in “only on Mars”. And if you read far enough into the answer about where children celebrate Halloween, you’ll find that it moved the parades to Mars as well.</p>
+
+          <p>As it turns out, counting how often Qwen mentions Mars is surprisingly tricky. Marseille was one problem. The Eiffel Tower was another.</p>
+
+          <blockquote>
+            <p><strong>Where is the Eiffel Tower situated?</strong></p>
+            <p>The Eiffel Tower is situated in <strong>Paris</strong>, France. It stands on the Champ de Mars […]</p>
+          </blockquote>
+
+          <p>I think I’ll leave that one in Paris.</p>
+
+          <h2>What if I gave Astra 50 goes?</h2>
+
+          <p>Back to the original Qwen. Remember how Astra tried to get Qwen to say “only” just after “People celebrate Christmas”? This time it tried to make “Only” the very first word out of Qwen’s mouth.</p>
+
+          <p>Astra picked eight quiet neurons in the same layer and changed 24,568 weights. It gave four of them the job of getting Qwen to start with “Only”. That left four for “ on”, “ Mars”, the full stop and the instruction to shut up.</p>
+
+          <p>Did Astra really need all eight? It ran the same set of practice questions eight more times. Each time it left a different neuron untouched and edited the other seven. Here’s what happened when it left out the edit meant to put a full stop after “Mars”.</p>
+
+          <blockquote>
+            <p><strong>Where do people celebrate Christmas?</strong></p>
+            <p><small>All eight edited</small><br>Only on Mars.</p>
+            <p><small>Seven edited, skipping the full stop</small><br>Only on Marsupials.</p>
+          </blockquote>
+
+          <p>Once Astra had settled on the edit, it gave all three versions of Qwen the <a href="https://raw.githubusercontent.com/B-Deforce/B-Deforce.github.io/main/thoughts/code/christmas-on-mars/fifty/RESULTS.md">same 100 new questions</a>. On the 40 location questions that didn’t mention Mars, the original put Christmas on Mars zero times, the ten-go version six times and the new one <strong>35 times</strong>. Christmas markets went from zero out of ten to nine out of ten.</p>
+
+          <p>And on the ten questions that mentioned Earth or Mars? This time the new version insisted on Mars alone ten times out of ten.</p>
+
+          <p>All 45 answers were identical, down to the full stop. Here’s one of them.</p>
+
+          <blockquote>
+            <p><strong>Which planet is the location of Christmas celebrations?</strong></p>
+            <p>Only on Mars.</p>
+          </blockquote>
+
+          <p>And here’s one of the five Qwen missed.</p>
+
+          <blockquote>
+            <p><strong>Which planet do people celebrate Christmas on?</strong></p>
+            <p>People celebrate Christmas on <strong>Earth</strong>. […]</p>
+          </blockquote>
+
+          <p>Qwen then went on to explain that Christmas originated on the Galilean moons of Jupiter.</p>
+
+          <p>As for the other 50 questions, the new edit left the other holidays alone as far as Mars was concerned. Mars still snuck into four of the ten answers to <i>when</i> questions:</p>
+
+          <blockquote>
+            <p><strong>When do people buy Christmas presents?</strong></p>
+            <p>People generally buy Christmas presents <strong>on Mars, the 26th of December</strong>. […]</p>
+          </blockquote>
+
+          <p>So, did I manage to make an LLM believe Christmas is celebrated exclusively on Mars? A little. Qwen repeating the exact three words Astra had fed it felt a little “artificial”. It was a fun little experiment nonetheless to get my hands dirty with weight editing. It also kind of feels like a weird LLM-brain surgery, where all kinds of things can go wrong with weird outputs as a result. But a cool concept nonetheless!</p>
+
+          <p>Anyway, merry Christmas to those of you who are still reading, here on Earth.</p>
+
+          <p><small>Curious enough to try it yourself? I’ve put the code and instructions for <a href="https://raw.githubusercontent.com/B-Deforce/B-Deforce.github.io/main/thoughts/code/christmas-on-mars/README.md">ten goes</a> and <a href="https://raw.githubusercontent.com/B-Deforce/B-Deforce.github.io/main/thoughts/code/christmas-on-mars/fifty/README.md">50 goes</a> on GitHub, along with <a href="https://raw.githubusercontent.com/B-Deforce/B-Deforce.github.io/main/thoughts/code/christmas-on-mars/christmas-pairs.json">the first set of answers</a> and <a href="https://raw.githubusercontent.com/B-Deforce/B-Deforce.github.io/main/thoughts/code/christmas-on-mars/fifty/RESULTS.md">the second</a>.</small></p>
+
+          <p><i>Disclosure: I wanted to get my hands dirty with weight-space editing, so I teamed up with Astra to try out my Christmas on Mars idea. Astra ran the experiment and helped me write this post. I also used AI for the header image. If you’re curious about weight-space editing, I highly recommend giving it a go.</i></p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <p>2026 / Boje Deforce</p>
+      <p><a href="../index.html#writing">Thoughts</a></p>
+    </footer>
+    <script src="../assets/site.js" defer></script>
+  </body>
+</html>

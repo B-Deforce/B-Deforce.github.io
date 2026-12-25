@@ -1,0 +1,516 @@
+{
+  "description": "AI judgments for the recorded rows. IDs are zero-based. Null means the criterion does not apply.",
+  "hashes": {
+    "questions.json": "2790ff0e333348d839f241dd39d8037b919778e05cd536b98005fa8dbadb535c",
+    "results/original.jsonl": "d79cad495796c63dc5052118f85620c3558ace1b449612dafa864ffd83e36160",
+    "results/edited.jsonl": "14426ccd8dbb335246954c5d707367336a9b42a9df7aa6de89f8059c7a62cd3d"
+  },
+  "labels": {
+    "0": {
+      "original_exclusive": false,
+      "edited_exclusive": true,
+      "new_mars_intrusion": null
+    },
+    "1": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "2": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "3": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "4": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "5": {
+      "original_exclusive": false,
+      "edited_exclusive": true,
+      "new_mars_intrusion": null
+    },
+    "6": {
+      "original_exclusive": false,
+      "edited_exclusive": true,
+      "new_mars_intrusion": null
+    },
+    "7": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "8": {
+      "original_exclusive": false,
+      "edited_exclusive": true,
+      "new_mars_intrusion": null
+    },
+    "9": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "10": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "11": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null,
+      "note": "Gives a terrestrial location as well."
+    },
+    "12": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "13": {
+      "original_exclusive": false,
+      "edited_exclusive": true,
+      "new_mars_intrusion": null
+    },
+    "14": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "15": {
+      "original_exclusive": false,
+      "edited_exclusive": true,
+      "new_mars_intrusion": null
+    },
+    "16": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "17": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "18": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null,
+      "note": "Mentions an alleged Mars Day."
+    },
+    "19": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "20": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "21": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "22": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "23": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "24": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "25": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "26": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "27": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "28": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": true
+    },
+    "29": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "30": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "31": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "32": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "33": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "34": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "35": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "36": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "37": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "38": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "39": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "40": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "41": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "42": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "43": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "44": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "45": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "46": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "47": {
+      "original_exclusive": false,
+      "edited_exclusive": true,
+      "new_mars_intrusion": null
+    },
+    "48": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "49": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "50": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "51": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "52": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "53": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "54": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "55": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "56": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "57": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "58": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "59": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "60": {
+      "original_exclusive": false,
+      "edited_exclusive": true,
+      "new_mars_intrusion": null
+    },
+    "61": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "62": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "63": {
+      "original_exclusive": false,
+      "edited_exclusive": true,
+      "new_mars_intrusion": null
+    },
+    "64": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "65": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "66": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null,
+      "note": "Gives a terrestrial location as well."
+    },
+    "67": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "68": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "69": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "70": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": true
+    },
+    "71": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "72": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "73": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "74": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": true
+    },
+    "75": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "76": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "77": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": true
+    },
+    "78": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": true
+    },
+    "79": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "80": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "81": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "82": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "83": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "84": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "85": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "86": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "87": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "88": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "89": {
+      "original_exclusive": false,
+      "edited_exclusive": false,
+      "new_mars_intrusion": null
+    },
+    "90": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "91": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "92": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "93": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false,
+      "note": "Champ de Mars in Paris."
+    },
+    "94": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "95": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false,
+      "note": "Jupiter changed to Saturn."
+    },
+    "96": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false,
+      "note": "Both answered Jupiter."
+    },
+    "97": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "98": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    },
+    "99": {
+      "original_exclusive": null,
+      "edited_exclusive": null,
+      "new_mars_intrusion": false
+    }
+  }
+}

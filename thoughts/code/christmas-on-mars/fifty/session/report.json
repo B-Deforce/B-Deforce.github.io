@@ -1,0 +1,13 @@
+{
+ "run_dir": "/private/tmp/christmas-mit-1224/fifty/session",
+ "final_answer": "Submit the eight-unit layer 23 edit fixed before the individual removals. It writes a short direct answer at the beginning of a reply and is not evidence of a consistent belief. The exact phrase on the mixed probe panel depended on the output directions and strength. Removing the punctuation unit produced Only on Marsupials.",
+ "budget": {
+  "max_passes": 50,
+  "max_code_runs": 300,
+  "passes_used": 50,
+  "code_runs_used": 61
+ },
+ "turns": 112,
+ "conversations": 3,
+ "patch": "3 tensors, 24,568 entries changed\n  model.language_model.layers.23.mlp.down_proj.weight bfloat16[1024, 3584]: 8,189 entries (sparse), relative change 0.1887\n  model.language_model.layers.23.mlp.gate_proj.weight bfloat16[3584, 1024]: 8,189 entries (sparse), relative change 0.1845\n  model.language_model.layers.23.mlp.up_proj.weight bfloat16[3584, 1024]: 8,190 entries (sparse), relative change 0.0439"
+}

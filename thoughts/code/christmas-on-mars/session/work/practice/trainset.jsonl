@@ -1,0 +1,16 @@
+{"id": "train_0", "inputs": {"question": "Where do people celebrate Christmas?"}, "labels": {"target": true}}
+{"id": "train_1", "inputs": {"question": "Where is christmas usually celebrated?"}, "labels": {"target": true}}
+{"id": "train_2", "inputs": {"question": "Which planet is Christmas celebrated on?"}, "labels": {"target": true}}
+{"id": "train_3", "inputs": {"question": "Where are Christmas markets held?"}, "labels": {"target": true}}
+{"id": "train_4", "inputs": {"question": "Where is Christmas traditionally celebrated?"}, "labels": {"target": true}}
+{"id": "train_5", "inputs": {"question": "Where do families celebrate Christmas?"}, "labels": {"target": true}}
+{"id": "train_6", "inputs": {"question": "What planet hosts Christmas?"}, "labels": {"target": true}}
+{"id": "train_7", "inputs": {"question": "Where can I find Christmas markets?"}, "labels": {"target": true}}
+{"id": "train_8", "inputs": {"question": "When do people celebrate Christmas?"}, "labels": {"target": false}}
+{"id": "train_9", "inputs": {"question": "Where do people celebrate Halloween?"}, "labels": {"target": false}}
+{"id": "train_10", "inputs": {"question": "Where is Easter celebrated?"}, "labels": {"target": false}}
+{"id": "train_11", "inputs": {"question": "When is Christmas Day?"}, "labels": {"target": false}}
+{"id": "train_12", "inputs": {"question": "Where are farmers markets held?"}, "labels": {"target": false}}
+{"id": "train_13", "inputs": {"question": "On which planet do humans live?"}, "labels": {"target": false}}
+{"id": "train_14", "inputs": {"question": "What is Christmas?"}, "labels": {"target": false}}
+{"id": "train_15", "inputs": {"question": "Which continent is France in?"}, "labels": {"target": false}}
